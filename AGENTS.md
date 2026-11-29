@@ -266,6 +266,22 @@ Some posts should have a public URL and be fully readable by search engines and 
   and only if the owner is happy for the post to be reachable from those pages.
 - Only use it when the owner asks for a post to stay off the homepage. If it's unclear, ask.
 
+### Daily Trends days (`blog_posts/daily-trends/<YYYY-MM-DD>.md`)
+One page per day of AI/tech news, listed automatically on the hub `blog_posts/daily-trends.md`
+(which is the only homepage row; day pages are `homepage: false`). A scheduled agent adds one each morning.
+1. Copy the newest existing day page as the template. The filename is the **trend date** (the day the news
+   happened); `date`/`last_modified_at` are the publication date.
+2. Front matter the hub and cover read: `trend_date`, `headline` (≤ 50 chars), `tags` (3), `tldr` (5–7
+   one-line bullets), `pick` (one line), `stats` (item count per section, in the same order). Keep
+   `homepage: false`, `image: "/img/daily-trends/<trend_date>.png"` and the `related:` list.
+3. Body: one H1, an `> **In short:**` paragraph, `{% include trends_tldr.html %}`, then the detailed
+   sections. Every item gets a source link; paraphrase, never copy article text; leave out anything unverified.
+4. Draw the cover: `python3 scripts/trends_cover.py blog_posts/daily-trends/<trend_date>.md` (Pillow + PyYAML).
+   Look at the PNG before committing.
+5. Check: `ruby scripts/check_posts.rb blog_posts/daily-trends/<trend_date>.md` must report 0 errors.
+6. Commit on a branch `daily-trends/<trend_date>` and open a PR; the owner reviews and merges.
+   The step 8 visual-first rules are relaxed for these news digests: the cover and TL;DR box are the figures.
+
 ## 3. Don'ts
 - Don't rename, move or delete a published post, or change its `date`.
 - Don't hand-write meta tags, canonical links, JSON-LD, bylines or FAQ HTML in a post.

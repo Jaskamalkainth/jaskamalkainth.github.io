@@ -1,0 +1,19 @@
+{%- comment -%}
+  Daily Trends: the cover image and the TL;DR box at the top of a day page.
+  Reads the day's front matter: image, headline, trend_date, tldr (list), pick, tags, stats.
+{%- endcomment -%}
+<figure class="dt-cover">
+  <img src="{{ page.image }}" width="1200" height="630" loading="lazy"
+       alt="Daily Trends cover for {{ page.trend_date | date: '%B %-d, %Y' }}: {{ page.headline | escape }}{% if page.tags %}, tagged {{ page.tags | join: ', ' }}{% endif %}{% if page.stats %}, with bars counting{% for s in page.stats %} {{ s[1] }} {{ s[0] }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}." />
+</figure>
+<section class="dt-tldr" aria-labelledby="tldr">
+  <h2 id="tldr">TL;DR</h2>
+  <ul>
+    {%- for item in page.tldr %}
+    <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {%- endfor %}
+  </ul>
+  {%- if page.pick %}
+  <p class="dt-pick"><strong>If you read only one thing today:</strong> {{ page.pick | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+</section>

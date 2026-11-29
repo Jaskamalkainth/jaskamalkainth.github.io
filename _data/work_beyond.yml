@@ -10,6 +10,17 @@
 #    post, prefer adding a new animation to js/thumbs.js that shows the post's core idea.
 work:
   # —— Technical ——
+  - title: "Daily AI & Tech Trends"
+    kind: "notes"
+    anim: "trends"
+    date: "2026-11-29"
+    desc: "One crisp brief per day: a TL;DR, launches, rising repos, funding and search papers, all sourced."
+    meta: "Daily"
+    links:
+      - label: "All days"
+        url: "/blog_posts/daily-trends.html"
+    href: "/blog_posts/daily-trends.html"
+
   - title: "P vs NP, Explained Simply"
     kind: "algorithms"
     anim: "pnp"
