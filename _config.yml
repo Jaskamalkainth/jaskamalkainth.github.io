@@ -38,6 +38,11 @@ defaults:
       author: "Jaskamal Kainth"  ## profile (bio, sameAs links) lives in _data/authors.yml
       image: "/img/pixelate.jpg" ## default social-share image; override per-post with `image:` front matter
   - scope:
+      path: "blog_posts/daily-trends"
+    values:
+      parent_title: "Daily Trends"
+      parent_url: "/blog_posts/daily-trends.html"
+  - scope:
       path: "blog_posts/CppNotesDb"
     values:
       parent_title: "C++ Notes"

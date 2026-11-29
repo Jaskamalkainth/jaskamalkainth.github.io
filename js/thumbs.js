@@ -71,6 +71,29 @@
 
   /* ---------- animations: each is { init?(s), draw(c, t, s) }, t in seconds ---------- */
   var ANIMS = {
+    /* Daily Trends: the Nov 28, 2026 brief's real section counts (stories 5, launches 8,
+       discussions 7, repos 6, funding 7, papers 9) grow as bars one by one, then a TL;DR line ticks. */
+    trends: {
+      still: 4,
+      draw: function (c, t) {
+        var v = [5, 8, 7, 6, 7, 9], lab = ['S', 'L', 'D', 'R', 'F', 'P'], cyc = 5, u = t % cyc;
+        var bw = 12, gap = 4, x0 = 8, base = 66, unit = 5;
+        text(c, 'NOV 28', 4, 9, C.muted, 8, 'left', .9);
+        text(c, 'TL;DR', W - 4, 9, C.acc, 8, 'right');
+        line(c, x0 - 2, base + .5, x0 + 6 * (bw + gap), base + .5, C.border, 1);
+        v.forEach(function (n, i) {
+          var g = ease((u - i * .3) / .6), h = n * unit * g, x = x0 + i * (bw + gap);
+          box(c, x, base - h, bw, h, i === 5 ? C.hot : C.acc, true, .9);
+          if (g >= 1) text(c, String(n), x + bw / 2, base - h - 6, C.text, 8, 'center');
+          text(c, lab[i], x + bw / 2, base + 8, C.muted, 7, 'center');
+        });
+        for (var k = 0; k < 3; k++) {
+          var on = ease((u - 2.2 - k * .4) / .5);
+          line(c, 124, 30 + k * 10, 124 - 14 * on, 30 + k * 10, k === 0 ? C.hot : C.text, 2, on);
+        }
+      }
+    },
+
     /* P vs NP: brute force really searches 3-colorings of a 6-node map (counter climbs), then the
        checker walks each of the 9 roads once and a check mark appears. */
     pnp: {
