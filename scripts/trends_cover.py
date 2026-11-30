@@ -5,8 +5,8 @@ Usage:  python3 scripts/trends_cover.py blog_posts/daily-trends/2026-11-28.md
 Writes: img/daily-trends/<trend_date>.png  (the path the page's `image:` front matter points to)
 
 Everything on the cover comes from the page's own front matter, so the picture always matches
-the text: `trend_date`, `headline`, `tags` (first 3) and `stats` (counts per section, drawn as
-bars). The background hue rotates with the day of the year, so every day looks a little different.
+the text: `trend_date`, `headline`, `tags` (up to 5, as pills) and `highlight` (the one story of
+the day: `title`, `detail`, `source`, drawn as a card on the right). The background hue rotates with the day of the year, so every day looks a little different.
 Needs Pillow and PyYAML; uses Inter / JetBrains Mono when installed, DejaVu otherwise.
 """
 import colorsys
@@ -108,38 +108,53 @@ def main(path):
         d.text((L, y), ln, font=head_f, fill=white)
         y += 56
 
-    # tag pills
-    tag_f, x, y = font(MONO, 22), L, max(y + 24, 400)
-    for t in (fm.get("tags") or [])[:3]:
+    # tag pills: up to 5, wrapping onto a second row
+    tag_f, x, y = font(MONO, 21), L, max(y + 24, 380)
+    rows = 1
+    for t in (fm.get("tags") or [])[:5]:
         label = "#" + str(t).replace(" ", "-")
         tw = d.textlength(label, font=tag_f)
-        if x + tw + 32 > 720:
-            break
+        if x + tw + 28 > 700:
+            if rows == 2:
+                break
+            rows, x, y = 2, L, y + 54
         d.rounded_rectangle([x, y, x + tw + 28, y + 42], radius=21, outline=accent2, width=2)
-        d.text((x + 14, y + 8), label, font=tag_f, fill=accent2)
-        x += tw + 44
+        d.text((x + 14, y + 9), label, font=tag_f, fill=accent2)
+        x += tw + 40
 
-    # "the day in numbers": one bar per section, length = item count from front matter `stats`
-    stats = fm.get("stats") or {}
-    labels = {"stories": "top stories", "launches": "launches", "discussions": "discussions",
-              "repos": "repos", "rounds": "funding rounds", "papers": "papers"}
-    items = [(labels.get(k, k), int(v)) for k, v in stats.items()][:6]
-    if items:
-        bx, by, bw = 780, 92, 340
-        d.text((bx, by - 36), "the day in numbers", font=font(MONO, 22), fill=soft)
-        mx = max(v for _, v in items) or 1
-        lab_f, num_f = font(REG, 22), font(BOLD, 26)
-        row = min(64, 400 // len(items))
-        for i, (lab, v) in enumerate(items):
-            yy = by + i * row
-            d.text((bx, yy), lab, font=lab_f, fill=soft)
-            barw = max(6, int((bw - 50) * v / mx))
-            d.rounded_rectangle([bx, yy + 30, bx + barw, yy + 44], radius=7, fill=accent)
-            d.text((bx + barw + 12, yy + 22), str(v), font=num_f, fill=white)
+    # "highlight of the day": the one story that mattered most, with its source
+    hl = fm.get("highlight") or {}
+    if hl.get("title"):
+        cx, cy, cw, ch = 744, 64, 392, 474
+        panel = tuple(max(0, c - 18) for c in bottom)
+        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill=panel, outline=accent2, width=2)
+        d.rounded_rectangle([cx, cy, cx + 8, cy + ch], radius=4, fill=accent)
+        px0, inner = cx + 34, cw - 60
+        d.text((px0, cy + 30), "★ HIGHLIGHT OF THE DAY", font=font(MONO, 20), fill=accent)
+        det_f = font(REG, 22)
+        for size in (31, 28, 25):            # shrink the title until it fits in 4 lines
+            title_f = font(BOLD, size)
+            lines = wrap(d, str(hl["title"]), title_f, inner, 99)
+            if len(lines) <= 4:
+                break
+        yy = cy + 74
+        for ln in wrap(d, str(hl["title"]), title_f, inner, 4):
+            d.text((px0, yy), ln, font=title_f, fill=white)
+            yy += int(size * 1.3)
+        yy += 16
+        room = max(1, (cy + ch - 70 - yy) // 30)
+        for ln in wrap(d, str(hl.get("detail", "")), det_f, inner, min(5, room)):
+            d.text((px0, yy), ln, font=det_f, fill=soft)
+            yy += 30
+        if hl.get("source"):
+            src_f = font(MONO, 17)
+            src = wrap(d, "Source: " + str(hl["source"]), src_f, inner, 2)
+            for i, ln in enumerate(src):
+                d.text((px0, cy + ch - 24 - 24 * (len(src) - i)), ln, font=src_f, fill=accent2)
 
     d.line([(L, H - 74), (W - L, H - 74)], fill=tuple(min(255, c + 40) for c in top), width=1)
-    d.text((L, H - 56), "jaskamalkainth.github.io/blog_posts/daily-trends", font=font(MONO, 22), fill=soft)
-    d.text((W - L, H - 56), "every source linked", font=font(MONO, 22), fill=soft, anchor="ra")
+    d.text((L, H - 56), "jaskamalkainth.github.io · daily trends", font=font(MONO, 22), fill=soft)
+    d.text((W - L, H - 56), "AI-generated · every source linked", font=font(MONO, 22), fill=soft, anchor="ra")
 
     out_dir = os.path.join(ROOT, "img", "daily-trends")
     os.makedirs(out_dir, exist_ok=True)

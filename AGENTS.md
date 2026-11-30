@@ -271,11 +271,22 @@ One page per day of AI/tech news, listed automatically on the hub `blog_posts/da
 (which is the only homepage row; day pages are `homepage: false`). A scheduled agent adds one each morning.
 1. Copy the newest existing day page as the template. The filename is the **trend date** (the day the news
    happened); `date`/`last_modified_at` are the publication date.
-2. Front matter the hub and cover read: `trend_date`, `headline` (≤ 50 chars), `tags` (3), `tldr` (5–7
-   one-line bullets), `pick` (one line), `stats` (item count per section, in the same order). Keep
-   `homepage: false`, `image: "/img/daily-trends/<trend_date>.png"` and the `related:` list.
+2. Front matter the hub and cover read: `trend_date`, `headline` (≤ 50 chars), `tags`, `highlight`,
+   `tldr` (5–7 one-line bullets), `pick` (one line). Keep `homepage: false`,
+   `image: "/img/daily-trends/<trend_date>.png"` and the `related:` list. (`stats` is retired; don't add it.)
+   - **`highlight`**: the single most important story of the day, which the cover draws instead of numbers.
+     Pick the one with the most real-world consequence (a record, a launch people will use, a policy change),
+     not just the loudest thread. Fields: `title` (≤ 50 chars, a plain statement), `detail` (one sentence,
+     ≤ 140 chars, with the key number), `source` (who reported it, e.g. `"Stripe, via The Decoder"`), `url`
+     (the primary or best source link, also cited in the body). It must match an item in the body.
+   - **`tags`**: 3–5 lowercase topics covering the day's *different* themes (not five tags for one story).
+     They build the hub's **topic timeline**, so **reuse an existing tag** whenever one fits: list them first
+     with `grep -h '^tags:' blog_posts/daily-trends/*.md`. Coin a new one only for a genuinely new theme,
+     short and general enough to recur (`open weights`, `export controls`, `retrieval`, not `gemini ban`).
 3. Body: one H1, an `> **In short:**` paragraph, `{% include trends_tldr.html %}`, then the detailed
-   sections. Every item gets a source link; paraphrase, never copy article text; leave out anything unverified.
+   sections, and end with `{% include trends_note.html %}` (the AI-generated / sources' views note; edit its
+   wording only in `_includes/trends_note.html`). Every item gets a source link; paraphrase, never copy
+   article text; leave out anything unverified.
 4. Draw the cover: `python3 scripts/trends_cover.py blog_posts/daily-trends/<trend_date>.md` (Pillow + PyYAML).
    Look at the PNG before committing.
 5. Check: `ruby scripts/check_posts.rb blog_posts/daily-trends/<trend_date>.md` must report 0 errors.

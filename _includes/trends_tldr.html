@@ -1,13 +1,17 @@
 {%- comment -%}
   Daily Trends: the cover image and the TL;DR box at the top of a day page.
-  Reads the day's front matter: image, headline, trend_date, tldr (list), pick, tags, stats.
+  Reads the day's front matter: image, headline, trend_date, tldr (list), pick, tags, highlight.
 {%- endcomment -%}
+{%- assign hl = page.highlight -%}
 <figure class="dt-cover">
   <img src="{{ page.image }}" width="1200" height="630" loading="lazy"
-       alt="Daily Trends cover for {{ page.trend_date | date: '%B %-d, %Y' }}: {{ page.headline | escape }}{% if page.tags %}, tagged {{ page.tags | join: ', ' }}{% endif %}{% if page.stats %}, with bars counting{% for s in page.stats %} {{ s[1] }} {{ s[0] }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}." />
+       alt="Daily Trends cover for {{ page.trend_date | date: '%B %-d, %Y' }}: {{ page.headline | escape }}{% if hl.title %}. Highlight of the day: {{ hl.title | escape }}. {{ hl.detail | escape }}{% if hl.source %} Source: {{ hl.source | escape }}.{% endif %}{% endif %}{% if page.tags %} Tagged {{ page.tags | join: ', ' }}.{% endif %} AI-generated, every source linked." />
 </figure>
 <section class="dt-tldr" aria-labelledby="tldr">
   <h2 id="tldr">TL;DR</h2>
+  {%- if hl.title %}
+  <p class="dt-highlight"><span class="dt-hl-label">★ Highlight of the day</span> <strong>{{ hl.title }}.</strong> {{ hl.detail }}{% if hl.url %} <a href="{{ hl.url }}">({{ hl.source | default: "source" }})</a>{% endif %}</p>
+  {%- endif %}
   <ul>
     {%- for item in page.tldr %}
     <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
@@ -16,4 +20,8 @@
   {%- if page.pick %}
   <p class="dt-pick"><strong>If you read only one thing today:</strong> {{ page.pick | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
   {%- endif %}
+  {%- if page.tags %}
+  <p class="dt-tags">{% for t in page.tags %}{% assign slug = t | slugify %}<a href="/blog_posts/daily-trends.html#topic-{{ slug }}">#{{ t | replace: ' ', '-' }}</a>{% endfor %}</p>
+  {%- endif %}
+  <p class="dt-ai">AI-generated summary of linked sources; the views are theirs, not mine. <a href="#about-this-brief">About this brief</a></p>
 </section>
