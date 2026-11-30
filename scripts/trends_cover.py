@@ -153,7 +153,6 @@ def main(path):
                 d.text((px0, cy + ch - 24 - 24 * (len(src) - i)), ln, font=src_f, fill=accent2)
 
     d.line([(L, H - 74), (W - L, H - 74)], fill=tuple(min(255, c + 40) for c in top), width=1)
-    d.text((L, H - 56), "jaskamalkainth.github.io · daily trends", font=font(MONO, 22), fill=soft)
     d.text((W - L, H - 56), "AI-generated · every source linked", font=font(MONO, 22), fill=soft, anchor="ra")
 
     out_dir = os.path.join(ROOT, "img", "daily-trends")

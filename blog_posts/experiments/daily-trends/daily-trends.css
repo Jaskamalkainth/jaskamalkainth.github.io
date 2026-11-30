@@ -55,16 +55,16 @@
 .dt-more { margin-top: auto; padding-top: .3rem; font-weight: 600; color: var(--accent); text-decoration: none; }
 .dt-more:hover { text-decoration: underline; }
 
-/* the newest day spans the full width, image beside the text */
-.dt-latest { grid-column: 1 / -1; flex-direction: row; }
-.dt-latest .dt-card-img { flex: 0 0 55%; display: flex; align-items: center; background: var(--surface-2); }
-.dt-latest .dt-card-img img { height: auto; }
+/* every day is a full-width row: cover on the left, text on the right; stacks on phones */
+.dt-index { grid-template-columns: minmax(0, 1fr); }
+.dt-card { flex-direction: row; }
+.dt-card-img { flex: 0 0 48%; display: flex; align-items: center; background: var(--surface-2); }
+.dt-card-img img { height: auto; }
 .dt-latest h3 { font-size: 1.4rem; }
 
 @media (max-width: 760px) {
-  .dt-index { grid-template-columns: minmax(0, 1fr); }
-  .dt-latest { flex-direction: column; }
-  .dt-latest .dt-card-img { flex: none; }
+  .dt-card { flex-direction: column; }
+  .dt-card-img { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dt-card { transition: none; }

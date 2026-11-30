@@ -80,15 +80,4 @@ faq:
 <figcaption><strong>Recurring topics show what's actually trending, not just what was loud for a day.</strong> Built automatically from each day's tags.</figcaption>
 </figure>
 
-<details class="hv-more" markdown="1">
-<summary>Read more: how this brief is made</summary>
-
-Each morning at 5 AM IST an AI agent searches the Hacker News front page, Reddit, articles reporting X posts, tech news, GitHub, Hugging Face Daily Papers and arXiv for what launched or was widely discussed the previous day. It writes one page per day: a TL;DR of 5–7 bullets, an "if you read only one thing" pick, and detailed sections with a source link on every item.
-
-Primary sources (company blogs, GitHub repos, arXiv papers, official announcements) come first. Items that can't be verified are left out, and quiet days say so instead of padding. I review each day before it goes live.
-
-Every day carries a **highlight of the day** (the single story that mattered most, with its source) and 3–5 topic tags reused across days, so the topic timeline above shows which themes keep coming back.
-
-</details>
-
 {% include trends_note.html hub=true %}
