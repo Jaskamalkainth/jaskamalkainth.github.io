@@ -1,5 +1,6 @@
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+{%- comment -%} top_only=true: skip the tag when the page runs inside an iframe (e.g. a demo embedded in its article), so one visit isn't counted twice. {%- endcomment %}
+<script>{% if include.top_only %}if (window.self === window.top) {% endif %}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
