@@ -24,7 +24,17 @@ faq:
 
 {%- assign days = site.pages | where_exp: "p", "p.path contains 'blog_posts/daily-trends/'" | sort: "trend_date" | reverse %}
 
-<div class="dt-index">
+<script>document.documentElement.classList.add('dt-js');</script>
+<section class="dt-tools" id="dt-tools" aria-label="Search and filter the daily briefs">
+  <form class="dt-search" role="search">
+    <input type="search" id="dt-q" autocomplete="off" spellcheck="false" placeholder="Search every day, e.g. openai ada" aria-label="Search every daily brief" />
+  </form>
+  <div class="dt-chips" id="dt-chips" role="group" aria-label="Filter by topic"></div>
+  <p class="dt-status" id="dt-status" role="status"></p>
+</section>
+<div class="dt-results" id="dt-results" hidden></div>
+
+<div class="dt-index" id="dt-index">
 {%- for d in days %}
   {%- assign first = forloop.first %}
   {%- assign month = d.trend_date | date: "%B %Y" %}
@@ -45,6 +55,7 @@ faq:
   </article>
 {%- endfor %}
 </div>
+<nav class="dt-pager" id="dt-pager" aria-label="Pages of daily briefs" hidden></nav>
 
 ## Topic timeline
 
@@ -81,3 +92,6 @@ faq:
 </figure>
 
 {% include trends_note.html hub=true %}
+
+<script type="application/json" id="dt-topics">{{ site.data.trends_topics | jsonify }}</script>
+<script defer src="/blog_posts/experiments/daily-trends/daily-trends.js" onerror="document.documentElement.classList.remove('dt-js')"></script>
