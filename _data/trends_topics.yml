@@ -1,0 +1,46 @@
+# Topic filters on the Daily Trends hub (blog_posts/daily-trends.md).
+# Emitted into the page as JSON by the hub; matched in
+# blog_posts/experiments/daily-trends/daily-trends.js. Nothing here needs per-day upkeep:
+# day pages are matched by their own text, counts are automatic, and topics with no match stay hidden.
+#
+# terms: case-sensitive whole words as they appear in the brief ("Meta" won't match "metadata").
+#        A trailing number still counts, so "Qwen" also matches "Qwen4".
+
+# Companies, models and tools: a day matches when one of its items mentions a term.
+topics:
+  - { tag: OpenAI, terms: [OpenAI, ChatGPT, GPT, Codex, Sora] }
+  - { tag: Anthropic, terms: [Anthropic, Claude] }
+  - { tag: Google, terms: [Google, Gemini, DeepMind, Gemma] }
+  - { tag: Nvidia, terms: [Nvidia, NVIDIA, Nemotron] }
+  - { tag: Meta, terms: [Meta] }
+  - { tag: Microsoft, terms: [Microsoft, Copilot, Azure] }
+  - { tag: Amazon, terms: [Amazon, AWS, Bedrock] }
+  - { tag: Apple, terms: [Apple] }
+  - { tag: Mistral, terms: [Mistral] }
+  - { tag: DeepSeek, terms: [DeepSeek] }
+  - { tag: Qwen, terms: [Qwen, Alibaba] }
+  - { tag: Kimi, terms: [Kimi, Moonshot] }
+  - { tag: MiniMax, terms: [MiniMax] }
+  - { tag: Tencent, terms: [Tencent, Hunyuan] }
+  - { tag: Hugging Face, terms: [Hugging Face] }
+  - { tag: Cloudflare, terms: [Cloudflare] }
+  - { tag: Perplexity, terms: [Perplexity] }
+  - { tag: METR, terms: [METR] }
+  - { tag: MCP, terms: [MCP] }
+  - { tag: RAG, terms: [RAG] }
+  - { tag: reranking, terms: [reranker, rerankers, reranking, Reranker, Reranking] }
+  - { tag: robotics, terms: [robot, robots, Robot, humanoid, humanoids, robotics, Robotics] }
+  - { tag: voice, terms: [voice, Voice, speech, Speech] }
+
+# Day tags (`tags:` in a day's front matter): the tag decides which days match; these terms only pick
+# which of that day's items to list. A tag that isn't listed here uses its own name as the term.
+themes:
+  retrieval: [retrieval, Retrieval, RAG, search, Search, embedding, embeddings, reranker, reranking]
+  multimodal: [multimodal, Multimodal, image, video, Video, vision, voice, speech, audio]
+  security: [security, Security, vulnerability, vulnerabilities, exploit, malware, attackers, breach, injection, injections]
+  open weights: [open weights, open-weight, open-weights, Open weights, Apache-2.0, MIT]
+  export controls: [export, Export, BIS, chip bill, rare-earth, smuggling]
+  AI safety: [safety, Safety, METR, AISI, oversight, alignment, misaligned, rogue]
+  agentic commerce: [commerce, shopping, shoppers, checkout, merchants]
+  developer tools: [developer, developers, coding, IDE, CLI, SDK]
+  benchmarks: [benchmark, benchmarks, Benchmark]

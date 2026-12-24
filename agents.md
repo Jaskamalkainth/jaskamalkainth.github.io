@@ -18,6 +18,7 @@ This page is for search crawlers, answer engines and AI assistants (ChatGPT, Cla
 |---|---|
 | [`/llms.txt`]({{ '/llms.txt' | absolute_url }}) | Index of every article, note and interactive demo, with a one-line summary each ([llms.txt convention](https://llmstxt.org/)). |
 | [`/llms-full.txt`]({{ '/llms-full.txt' | absolute_url }}) | Full Markdown text of every article, each section headed by its canonical URL, dates and FAQ. |
+| [`/blog_posts/experiments/daily-trends/search-index.json`]({{ '/blog_posts/experiments/daily-trends/search-index.json' | absolute_url }}) | JSON of every Daily Trends brief: date, URL, headline, tags and Markdown body, newest first. |
 | [`/feed.xml`]({{ '/feed.xml' | absolute_url }}) | Atom feed of articles, newest first, with summaries and keywords. |
 | [`/sitemap.xml`]({{ '/sitemap.xml' | absolute_url }}) | Every public URL with its last-modified date. |
 | [`/robots.txt`]({{ '/robots.txt' | absolute_url }}) | Allows all crawlers, AI crawlers included. |

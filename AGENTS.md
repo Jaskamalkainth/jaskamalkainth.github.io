@@ -283,6 +283,11 @@ One page per day of AI/tech news, listed automatically on the hub `blog_posts/da
      They build the hub's **topic timeline**, so **reuse an existing tag** whenever one fits: list them first
      with `grep -h '^tags:' blog_posts/daily-trends/*.md`. Coin a new one only for a genuinely new theme,
      short and general enough to recur (`open weights`, `export controls`, `retrieval`, not `gemini ban`).
+   - **Hub search and topic filters are automatic.** The hub shows 5 days per page and searches every item of
+     every day through `daily-trends-index.json`, so keep the body's shape: `## Top stories` first, items as
+     `- **Title.** text ([Source](url))` or numbered, and tables whose first cell is the linked name.
+     Company/model hashtags (`#OpenAI`, `#Nvidia`) come from the item text; add a newly recurring name to
+     `topics:` in `_data/trends_topics.yml`, and a new day tag's item terms to `themes:` there.
 3. Body: one H1, an `> **In short:**` paragraph, `{% include trends_tldr.html %}`, then the detailed
    sections, and end with `{% include trends_note.html %}` (the AI-generated / sources' views note; edit its
    wording only in `_includes/trends_note.html`). Every item gets a source link; paraphrase, never copy

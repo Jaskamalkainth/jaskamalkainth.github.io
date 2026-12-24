@@ -1,0 +1,15 @@
+---
+layout: null
+sitemap: false
+permalink: /blog_posts/experiments/daily-trends/search-index.json
+---
+{%- comment -%}
+  Search index for the Daily Trends hub: each day's Markdown body, newest first. Lives at the root because
+  include_relative (needed to read page sources regardless of render order) can't climb out of a folder.
+{%- endcomment -%}
+{%- assign days = site.pages | where_exp: "p", "p.path contains 'blog_posts/daily-trends/'" | sort: "trend_date" | reverse -%}
+[{% for d in days %}
+{%- capture raw %}{% include_relative {{ d.path }} %}{% endcapture -%}
+{%- assign body = raw | split: "## Top stories" | last -%}
+{"date":{{ d.trend_date | date: "%F" | jsonify }},"url":{{ d.url | jsonify }},"headline":{{ d.headline | jsonify }},"highlight":{{ d.highlight.title | jsonify }},"tags":{{ d.tags | jsonify }},"md":{{ body | prepend: "## Top stories" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]
