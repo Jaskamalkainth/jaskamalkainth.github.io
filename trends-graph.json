@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+permalink: /blog_posts/experiments/daily-trends/graph.json
+---
+{{ site.data.trends_graph | jsonify }}

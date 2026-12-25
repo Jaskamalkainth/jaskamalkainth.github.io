@@ -6,31 +6,34 @@
 # terms: case-sensitive whole words as they appear in the brief ("Meta" won't match "metadata").
 #        A trailing number still counts, so "Qwen" also matches "Qwen4".
 
+# kind:  company | model | evaluator | government | topic; colours the name on the connections map
+#        (scripts/trends_graph.py). The hub ignores it.
+
 # Companies, models and tools: a day matches when one of its items mentions a term.
 topics:
-  - { tag: OpenAI, terms: [OpenAI, ChatGPT, GPT, Codex, Sora] }
-  - { tag: Anthropic, terms: [Anthropic, Claude] }
-  - { tag: Google, terms: [Google, Gemini, DeepMind, Gemma] }
-  - { tag: Nvidia, terms: [Nvidia, NVIDIA, Nemotron] }
-  - { tag: Meta, terms: [Meta] }
-  - { tag: Microsoft, terms: [Microsoft, Copilot, Azure] }
-  - { tag: Amazon, terms: [Amazon, AWS, Bedrock] }
-  - { tag: Apple, terms: [Apple] }
-  - { tag: Mistral, terms: [Mistral] }
-  - { tag: DeepSeek, terms: [DeepSeek] }
-  - { tag: Qwen, terms: [Qwen, Alibaba] }
-  - { tag: Kimi, terms: [Kimi, Moonshot] }
-  - { tag: MiniMax, terms: [MiniMax] }
-  - { tag: Tencent, terms: [Tencent, Hunyuan] }
-  - { tag: Hugging Face, terms: [Hugging Face] }
-  - { tag: Cloudflare, terms: [Cloudflare] }
-  - { tag: Perplexity, terms: [Perplexity] }
-  - { tag: METR, terms: [METR] }
-  - { tag: MCP, terms: [MCP] }
-  - { tag: RAG, terms: [RAG] }
-  - { tag: reranking, terms: [reranker, rerankers, reranking, Reranker, Reranking] }
-  - { tag: robotics, terms: [robot, robots, Robot, humanoid, humanoids, robotics, Robotics] }
-  - { tag: voice, terms: [voice, Voice, speech, Speech] }
+  - { tag: OpenAI, kind: company, terms: [OpenAI, ChatGPT, GPT, Codex, Sora] }
+  - { tag: Anthropic, kind: company, terms: [Anthropic, Claude] }
+  - { tag: Google, kind: company, terms: [Google, Gemini, DeepMind, Gemma] }
+  - { tag: Nvidia, kind: company, terms: [Nvidia, NVIDIA, Nemotron] }
+  - { tag: Meta, kind: company, terms: [Meta] }
+  - { tag: Microsoft, kind: company, terms: [Microsoft, Copilot, Azure] }
+  - { tag: Amazon, kind: company, terms: [Amazon, AWS, Bedrock] }
+  - { tag: Apple, kind: company, terms: [Apple] }
+  - { tag: Mistral, kind: company, terms: [Mistral] }
+  - { tag: DeepSeek, kind: company, terms: [DeepSeek] }
+  - { tag: Qwen, kind: model, terms: [Qwen, Alibaba] }
+  - { tag: Kimi, kind: model, terms: [Kimi, Moonshot] }
+  - { tag: MiniMax, kind: company, terms: [MiniMax] }
+  - { tag: Tencent, kind: company, terms: [Tencent, Hunyuan] }
+  - { tag: Hugging Face, kind: company, terms: [Hugging Face] }
+  - { tag: Cloudflare, kind: company, terms: [Cloudflare] }
+  - { tag: Perplexity, kind: company, terms: [Perplexity] }
+  - { tag: METR, kind: evaluator, terms: [METR] }
+  - { tag: MCP, kind: topic, terms: [MCP] }
+  - { tag: RAG, kind: topic, terms: [RAG] }
+  - { tag: reranking, kind: topic, terms: [reranker, rerankers, reranking, Reranker, Reranking] }
+  - { tag: robotics, kind: topic, terms: [robot, robots, Robot, humanoid, humanoids, robotics, Robotics] }
+  - { tag: voice, kind: topic, terms: [voice, Voice, speech, Speech] }
 
 # Day tags (`tags:` in a day's front matter): the tag decides which days match; these terms only pick
 # which of that day's items to list. A tag that isn't listed here uses its own name as the term.

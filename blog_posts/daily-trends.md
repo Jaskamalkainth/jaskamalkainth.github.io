@@ -42,6 +42,19 @@ faq:
   <p class="dt-hero-foot"><a class="dt-hero-cta" href="{{ latest.url }}">Read the full day →</a></p>
 </article>
 
+{%- assign stories = site.data.trends_graph.stories | where: "status", "active" %}
+{%- if stories.size > 0 %}
+<section class="dt-running" aria-labelledby="running-stories">
+  <h2 id="running-stories">Running stories</h2>
+  <div class="dt-storynav">
+  {%- for s in stories limit: 4 %}{% assign b = s.beats | last %}
+    <a href="/blog_posts/daily-trends-stories.html#{{ s.id }}">{{ s.title }}<span>{{ b.date | date: "%b %-d" }}: {{ b.note }}</span></a>
+  {%- endfor %}
+  </div>
+  <p class="dt-viewlinks"><a href="/blog_posts/daily-trends-stories.html">All storylines →</a> <a href="/blog_posts/daily-trends-graph.html">Knowledge graph →</a></p>
+</section>
+{%- endif %}
+
 <script>document.documentElement.classList.add('dt-js');</script>
 <section class="dt-tools" id="dt-tools" aria-label="Search and filter the daily briefs">
   <form class="dt-search" role="search">

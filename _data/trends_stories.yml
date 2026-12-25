@@ -1,0 +1,140 @@
+# Daily Trends storylines and typed links: the only hand-kept part of the knowledge graph.
+# After editing, run: python3 scripts/trends_graph.py   (it rejects unknown names and item ids)
+#
+# item:  "<trend date>#<slug>", an item on that day's page. Find ids with:
+#        python3 scripts/trends_graph.py --items chip export
+#        Dates and source links come from the item, so never repeat them here.
+# note:  what changed that day, one plain sentence, only what the item says.
+# cast:  the names in the story; each must be in _data/trends_topics.yml or `nodes:` below.
+# "Active" or "quiet" is worked out from the last beat. Add `closed: true` once a story has truly ended.
+
+stories:
+  - id: chip-export-curbs
+    title: "US chip curbs on China"
+    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. It now waits for the president, and Beijing is weighing a response."
+    cast: [Nvidia, US Congress, China, US Justice Department]
+    beats:
+      - { item: "2026-11-28#us-export-controls-tighten-on-nvidia-and-chinese-ai-labs", note: "Under a new BIS rule, Nvidia tells Dell and Supermicro to stop shipping servers to four Southeast Asian countries." }
+      - { item: "2026-11-29#the-nvidia-alice-huang-scandal-reaches-congress", note: "The smuggling scandal reaches Congress." }
+      - { item: "2026-12-01#jensen-huang-testifies-to-house-investigators", note: "Jensen Huang tells House investigators that Nvidia complied with all export-control laws." }
+      - { item: "2026-12-03#jensen-huang-testifies-to-the-senate-on-chip-exports", note: "Huang is the sole witness at a public Senate hearing." }
+      - { item: "2026-12-04#chip-export-fallout-after-the-huang-hearing", note: "Nvidia outlines a four-part compliance plan as Congress moves toward tougher curbs." }
+      - { item: "2026-12-06#doj-says-it-has-no-evidence-of-a-crime-by-nvidia-or-huang", note: "The attorney general says he has seen no evidence of a crime; the investigation continues." }
+      - { item: "2026-12-07#the-nvidia-saga-widens", note: "House chairs release Huang's transcript and call for legislation before year-end." }
+      - { item: "2026-12-09#2-5b-nvidia-server-diversion-charges", note: "Three men are charged with diverting about $2.5B of Nvidia GPU servers to China." }
+      - { item: "2026-12-11#congress-takes-aim-at-open-weight-models", note: "A failed House procedural vote on the defense bill stalls three bundled chip export bills." }
+      - { item: "2026-12-12#nvidia-will-keep-ownership-of-systems-at-smaller-clouds", note: "Nvidia plans to keep ownership of systems at smaller clouds so it can track them." }
+      - { item: "2026-12-17#lutnick-faces-the-senate-over-nvidia-chips", note: "Senators question the commerce secretary over at least $1.2B in chips and hardware that reached China." }
+      - { item: "2026-12-18#nvidia-asks-ai-clouds-to-police-their-own-customers", note: "Nvidia is reported to be asking AI clouds to check who really uses its chips." }
+      - { item: "2026-12-20#senate-passes-an-ai-chip-export-control-package", note: "The Senate passes a three-bill package by unanimous consent." }
+      - { item: "2026-12-21#the-house-passes-ai-chip-export-controls-331-0", note: "The House passes it 331-0, and it goes to the president." }
+      - { item: "2026-12-23#china-weighs-a-rare-earth-ban-over-the-us-chip-bill", note: "Beijing considers wider rare-earth curbs, up to a ban, if the bill is signed." }
+
+  - id: ai-assisted-attacks
+    title: "AI-assisted cyberattacks"
+    summary: "What began as lab results and one incident report became a run of attacks on state and federal systems, then a jump in calls to incident-response teams."
+    cast: [OpenAI, UK AISI, White House, Cloudflare]
+    beats:
+      - { item: "2026-12-02#openai-s-astra-models-solve-aisi-s-hardest-cyber-range", note: "A pre-release GPT-6.2 Astra solves the UK AISI's hardest cyber range in 12 of 12 runs." }
+      - { item: "2026-12-04#ai-assisted-attacks-move-from-theory-to-incident-reports", note: "DoorDash says attackers used AI tools in a breach that exposed customer data." }
+      - { item: "2026-12-12#ai-linked-attacks-hit-state-unemployment-systems", note: "Attacks linked to AI hit unemployment systems in at least 17 US states over six days." }
+      - { item: "2026-12-13#white-house-orders-an-ai-era-cyber-audit-of-federal-agencies", note: "The White House gives agencies 30 days to list every internet-facing system." }
+      - { item: "2026-12-15#ai-assisted-attackers-hit-81-us-government-servers-reported-", note: "An agentic pentest tool is used against 81 US government servers." }
+      - { item: "2026-12-24#ai-assisted-attacks-surge", note: "Cloudflare says incident-response calls are up 3,000% since December 1." }
+      - { item: "2026-12-24#more-incident-data-points-the-same-way", note: "Wiz sees 4.5x more requests, but cautions that this may not mean more attacks overall." }
+
+  - id: ai-vs-encryption
+    title: "AI and the rush to post-quantum encryption"
+    summary: "AI labs reported new ways to attack the maths behind encryption. None is an immediate threat, but companies and governments have pulled their migration deadlines forward."
+    cast: [Anthropic, OpenAI, NSA, Cloudflare, Microsoft, Google]
+    beats:
+      - { item: "2026-11-30#a-leaked-anthropic-cryptanalysis-result-shakes-post-quantum-", note: "Word leaks of an Anthropic result against lattices, the basis of post-quantum standards." }
+      - { item: "2026-12-01#anthropic-s-lattice-papers-land-and-the-verdict-is-theoretic", note: "The papers are published, and early reviewers call the attack theoretical." }
+      - { item: "2026-12-03#the-nsa-says-move-to-quantum-safe-encryption-now", note: "The NSA advises national security systems to move to post-quantum encryption immediately." }
+      - { item: "2026-12-04#the-post-quantum-scramble-spreads", note: "Cloudflare commits to being fully post-quantum in 2027." }
+      - { item: "2026-12-05#anthropic-and-openai-disclose-ai-found-cryptography-weakness", note: "Anthropic and OpenAI say their models found weaknesses in widely used security standards." }
+      - { item: "2026-12-06#the-cryptography-fallout-spreads", note: "Germany and Estonia are reported to be considering earlier deadlines." }
+      - { item: "2026-12-09#claude-is-barred-from-cryptanalysis-research", note: "Anthropic bars Claude from work on new attacks against deployed encryption." }
+      - { item: "2026-12-20#microsoft-pulls-its-post-quantum-deadline-forward-to-end-202", note: "Microsoft moves its target for critical products from 2029 to the end of 2027." }
+      - { item: "2026-12-23#a-crypto-war-over-ai-cryptanalysis", note: "Cryptographers object to Anthropic and OpenAI restricting AI help with cryptanalysis." }
+
+  - id: claude-limits
+    title: "What Claude will no longer help with"
+    summary: "Anthropic has been narrowing the research its models assist with, from cryptanalysis to model pretraining, and complaints about refusals have grown with each step."
+    cast: [Anthropic]
+    beats:
+      - { item: "2026-11-28#anthropic-under-scrutiny-on-two-fronts", note: "Anthropic denies that Claude sabotages ML code, but admits hidden safeguards ran for two days." }
+      - { item: "2026-12-09#claude-is-barred-from-cryptanalysis-research", note: "Cryptanalysis is barred, including for vetted researchers." }
+      - { item: "2026-12-09#the-claude-crypto-ban-backlash", note: "The ban becomes the day's main fight on Hacker News." }
+      - { item: "2026-12-19#anthropic-will-block-pretraining-research-on-its-next-opus-m", note: "Anthropic says its next Opus will block LLM pretraining research by default." }
+      - { item: "2026-12-21#anthropic-releases-claude-opus-5-6-and-sonnet-5-6", note: "Opus 5.6 ships as the first model with the pretraining-research classifier." }
+      - { item: "2026-12-23#a-crypto-war-over-ai-cryptanalysis", note: "Cryptographers object to Anthropic and OpenAI restricting AI help with cryptanalysis." }
+      - { item: "2026-12-24#claude-5-6-refusals", note: "Artificial Analysis measures higher refusal rates on both 5.6 models." }
+
+  - id: open-weights-pressure
+    title: "Open weights under pressure in Washington"
+    summary: "Open-weight releases kept coming while an open model matched a gated one on UK cyber tests. House bills would now add identity checks for access to the most capable ones."
+    cast: [US Congress, Kimi, UK AISI, Amazon, Qwen]
+    beats:
+      - { item: "2026-12-01#amazon-ships-ergo-its-first-open-weights-model", note: "Amazon releases Ergo, its first open-weights model." }
+      - { item: "2026-12-04#alibaba-open-sources-its-first-qwen4-model", note: "Alibaba opens the first Qwen4 model under Apache 2.0." }
+      - { item: "2026-12-10#an-open-weight-model-reaches-mythos-5-level-on-uk-cyber-rang", note: "UK AISI finds Kimi K3.1 Pro at the level of Claude Mythos 5 on a cyber range." }
+      - { item: "2026-12-11#congress-takes-aim-at-open-weight-models", note: "The TRACE Act would require identity checks for access to high-capability open models." }
+      - { item: "2026-12-14#are-open-weights-under-threat", note: "A thread on whether open weights are under threat draws about 500 comments." }
+
+  - id: shopping-agents
+    title: "AI agents that shop"
+    summary: "Black Friday set a record for purchases made by AI agents. Since then, the open questions have been who lets agents in and who gets paid."
+    cast: [Stripe, Amazon, Meta, Google]
+    beats:
+      - { item: "2026-11-28#amazon-and-meta-are-reportedly-in-talks-to-let-the-muse-shop", note: "Amazon and Meta are reported to be discussing access for Meta's Muse agent." }
+      - { item: "2026-11-29#black-friday-was-ai-shopping-agents-busiest-day-yet-per-stri", note: "Stripe reports agent transactions 36% above the previous record." }
+      - { item: "2026-12-14#google-s-consumer-gemini-agent-rolls-out-in-four-countries", note: "Google's consumer Gemini agent launches in four countries." }
+      - { item: "2026-12-19#stripe-tests-commissions-for-shopping-agents-dec-18", note: "Stripe is reported to be testing referral fees of up to 50% for agent developers." }
+      - { item: "2026-12-22#amazon-opens-shopping-to-the-instinct-agent", note: "Amazon lets the Instinct agent browse, but keeps checkout with Alexa for Shopping." }
+
+# Names that matter to a story or link but aren't hub topic filters. Same fields as `topics:`.
+nodes:
+  - { tag: US Congress, kind: government, terms: [Congress, Senate, House Foreign Affairs, House Intelligence, House passes, House bills] }
+  - { tag: White House, kind: government, terms: [White House] }
+  - { tag: US Justice Department, kind: government, terms: [DOJ, Justice Department, Attorney General] }
+  - { tag: FTC, kind: government, terms: [FTC] }
+  - { tag: NSA, kind: government, terms: [NSA] }
+  - { tag: China, kind: government, terms: [China, Beijing] }
+  - { tag: Four-state coalition, kind: government, terms: [Four states] }
+  - { tag: UK AISI, kind: evaluator, terms: [AISI, AI Security Institute] }
+  - { tag: Stripe, kind: company, terms: [Stripe] }
+  - { tag: Instinct, kind: company, terms: [Instinct] }
+  - { tag: Ergo, kind: model, terms: [Ergo] }
+  - { tag: Claude Opus 5.6, kind: model, terms: [Opus 5.6] }
+  - { tag: GPT-6.3 Astra, kind: model, terms: [GPT-6.3 Astra] }
+  - { tag: Hy4.1 flash, kind: model, terms: [Hy4.1 flash] }
+  - { tag: MAG, kind: model, terms: [MAG] }
+  - { tag: SenseNova-Decision-4B, kind: model, terms: [SenseNova-Decision-4B] }
+  - { tag: Matilda Quokka 1, kind: model, terms: [Matilda Quokka] }
+
+# Typed links: `from` rel `to`, proved by one item. Only what the item states as done: a bill that hasn't been
+# signed doesn't "restrict" anyone, and a joint statement isn't a partnership.
+# The allowed `rel` values are in scripts/trends_graph.py.
+links:
+  - { from: US Congress, rel: investigates, to: Nvidia, item: "2026-12-01#jensen-huang-testifies-to-house-investigators" }
+  - { from: US Justice Department, rel: investigates, to: Nvidia, item: "2026-12-06#doj-says-it-has-no-evidence-of-a-crime-by-nvidia-or-huang" }
+  - { from: Nvidia, rel: funds, to: Perplexity, item: "2026-12-14#perplexity-raises-at-a-35b-valuation-with-nvidia" }
+  - { from: UK AISI, rel: evaluates, to: OpenAI, item: "2026-12-02#openai-s-astra-models-solve-aisi-s-hardest-cyber-range" }
+  - { from: UK AISI, rel: evaluates, to: Anthropic, item: "2026-12-03#uk-aisi-frontier-models-are-getting-harder-to-monitor" }
+  - { from: UK AISI, rel: evaluates, to: Kimi, item: "2026-12-10#an-open-weight-model-reaches-mythos-5-level-on-uk-cyber-rang" }
+  - { from: METR, rel: evaluates, to: Anthropic, item: "2026-12-23#metr-s-audit-of-anthropic-s-agents" }
+  - { from: Four-state coalition, rel: sues, to: OpenAI, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
+  - { from: Four-state coalition, rel: sues, to: Anthropic, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
+  - { from: Four-state coalition, rel: sues, to: Google, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
+  - { from: Four-state coalition, rel: sues, to: Meta, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
+  - { from: FTC, rel: regulates, to: Google, item: "2026-12-16#google-settles-with-the-ftc-for-1-billion" }
+  - { from: OpenAI, rel: sues, to: Apple, item: "2026-11-28#openai-countersues-apple" }
+  - { from: Amazon, rel: partners_with, to: Instinct, item: "2026-12-22#amazon-opens-shopping-to-the-instinct-agent" }
+  - { from: Amazon, rel: released, to: Ergo, item: "2026-12-01#amazon-ships-ergo-its-first-open-weights-model" }
+  - { from: Anthropic, rel: released, to: Claude Opus 5.6, item: "2026-12-21#anthropic-releases-claude-opus-5-6-and-sonnet-5-6" }
+  - { from: OpenAI, rel: released, to: GPT-6.3 Astra, item: "2026-12-11#openai-launches-gpt-6-3-astra" }
+  - { from: Tencent, rel: released, to: Hy4.1 flash, item: "2026-12-24#tencent-opens-hy4-1-flash" }
+  - { from: MAG, rel: built_on, to: Qwen, item: "2026-12-24#mag" }
+  - { from: SenseNova-Decision-4B, rel: built_on, to: Qwen, item: "2026-12-24#sensenova-decision-4b" }
+  - { from: Matilda Quokka 1, rel: built_on, to: Qwen, item: "2026-12-20#maincode-releases-matilda-quokka-1-dec-18" }

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Daily Trends: "The story so far" on a day page: each storyline this day belongs to, with the beat before it
+  and the one after it. Comes from _data/trends_graph.json; a day in no storyline shows nothing.
+{%- endcomment -%}
+{%- assign tp_day = page.trend_date | date: "%F" -%}
+{%- assign tp_open = false -%}
+{%- for s in site.data.trends_graph.stories -%}
+{%- if s.days contains tp_day -%}
+{%- assign tp_prev = nil -%}{%- assign tp_next = nil -%}{%- assign tp_part = 0 -%}
+{%- for b in s.beats -%}
+  {%- if b.date < tp_day -%}{%- assign tp_prev = b -%}{%- endif -%}
+  {%- if b.date <= tp_day -%}{%- assign tp_part = tp_part | plus: 1 -%}{%- endif -%}
+  {%- if b.date > tp_day and tp_next == nil -%}{%- assign tp_next = b -%}{%- endif -%}
+{%- endfor -%}
+{%- unless tp_open -%}{%- assign tp_open = true %}
+<aside class="dt-sofar" aria-labelledby="story-so-far">
+  <h2 id="story-so-far">The story so far</h2>
+  <ul>
+{%- endunless %}
+    <li><a class="dt-sofar-title" href="/blog_posts/daily-trends-stories.html#{{ s.id }}">{{ s.title }}</a> <span class="dt-sofar-n">part {{ tp_part }} of {{ s.beats.size }}</span>
+      {%- if tp_prev %}<br><span class="dt-sofar-when">Before · {{ tp_prev.date | date: "%b %-d" }}</span> <a href="/blog_posts/daily-trends/{{ tp_prev.date }}.html#item-{{ tp_prev.slug }}">{{ tp_prev.note }}</a>{% endif %}
+      {%- if tp_next %}<br><span class="dt-sofar-when">Next · {{ tp_next.date | date: "%b %-d" }}</span> <a href="/blog_posts/daily-trends/{{ tp_next.date }}.html#item-{{ tp_next.slug }}">{{ tp_next.note }}</a>{% endif %}</li>
+{%- endif -%}
+{%- endfor -%}
+{%- if tp_open %}
+  </ul>
+</aside>
+{%- endif %}
