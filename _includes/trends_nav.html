@@ -1,0 +1,11 @@
+{%- comment -%}
+  Daily Trends: older / all / newer links on a day page. daily-trends-day.js also uses them for swipes.
+{%- endcomment -%}
+{%- assign tn_days = site.pages | where_exp: "p", "p.path contains 'blog_posts/daily-trends/'" | sort: "trend_date" -%}
+{%- assign tn_older = tn_days | where_exp: "p", "p.trend_date < page.trend_date" | last -%}
+{%- assign tn_newer = tn_days | where_exp: "p", "p.trend_date > page.trend_date" | first -%}
+<nav class="dt-daynav" aria-label="{{ include.label | default: 'Other days' }}">
+  {% if tn_older %}<a rel="prev" href="{{ tn_older.url }}"><span>← {{ tn_older.trend_date | date: "%b %-d" }}</span>{% if include.titles %} {{ tn_older.headline }}{% endif %}</a>{% else %}<span></span>{% endif %}
+  <a class="dt-daynav-all" href="/blog_posts/daily-trends.html">All days</a>
+  {% if tn_newer %}<a rel="next" href="{{ tn_newer.url }}"><span>{{ tn_newer.trend_date | date: "%b %-d" }} →</span>{% if include.titles %} {{ tn_newer.headline }}{% endif %}</a>{% else %}<span class="dt-daynav-latest">Latest day</span>{% endif %}
+</nav>

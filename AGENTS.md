@@ -279,15 +279,20 @@ One page per day of AI/tech news, listed automatically on the hub `blog_posts/da
      not just the loudest thread. Fields: `title` (≤ 50 chars, a plain statement), `detail` (one sentence,
      ≤ 140 chars, with the key number), `source` (who reported it, e.g. `"Stripe, via The Decoder"`), `url`
      (the primary or best source link, also cited in the body). It must match an item in the body.
+     Also add `stat` when the story has a telling number: ≤ 8 characters (`"85%"`, `"$73M"`), and the same number
+     must appear in `detail`. The hub opens with the newest day's `stat`, `title` and `detail`.
    - **`tags`**: 3–5 lowercase topics covering the day's *different* themes (not five tags for one story).
      They build the hub's **topic timeline**, so **reuse an existing tag** whenever one fits: list them first
      with `grep -h '^tags:' blog_posts/daily-trends/*.md`. Coin a new one only for a genuinely new theme,
      short and general enough to recur (`open weights`, `export controls`, `retrieval`, not `gemini ban`).
-   - **Hub search and topic filters are automatic.** The hub shows 5 days per page and searches every item of
+   - **Hub search and topic filters are automatic.** The hub opens with the newest day, lists earlier days 7 per page and searches every item of
      every day through `daily-trends-index.json`, so keep the body's shape: `## Top stories` first, items as
      `- **Title.** text ([Source](url))` or numbered, and tables whose first cell is the linked name.
      Company/model hashtags (`#OpenAI`, `#Nvidia`) come from the item text; add a newly recurring name to
      `topics:` in `_data/trends_topics.yml`, and a new day tag's item terms to `themes:` there.
+   - **Day pages fold themselves**: `daily-trends-day.js` shows each `**Title.**` item as title + sources, so the bold
+     title must make sense alone. A note about what the run couldn't read goes in its own paragraph right under
+     the section heading ("Reddit couldn't be read in this run…"); the script moves it to the page end.
 3. Body: one H1, an `> **In short:**` paragraph, `{% include trends_tldr.html %}`, then the detailed
    sections, and end with `{% include trends_note.html %}` (the AI-generated / sources' views note; edit its
    wording only in `_includes/trends_note.html`). Every item gets a source link; paraphrase, never copy

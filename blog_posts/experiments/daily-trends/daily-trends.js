@@ -2,14 +2,14 @@
    Without JS the page still lists every day; this only narrows what is shown. */
 (function () {
   'use strict';
-  var PAGE = 5, RESULT_PAGE = 8, ITEMS_PER_DAY = 3, TOP_CHIPS = 12;
+  var PAGE = 7, RESULT_PAGE = 8, ITEMS_PER_DAY = 3, TOP_CHIPS = 12;
   var $ = function (id) { return document.getElementById(id); };
   var grid = $('dt-index'), results = $('dt-results'), pager = $('dt-pager'), chips = $('dt-chips'),
       status = $('dt-status'), input = $('dt-q'), tools = $('dt-tools');
   if (!grid || !input) return;
 
   var config = JSON.parse($('dt-topics').textContent);
-  var cards = [].slice.call(grid.querySelectorAll('.dt-card'));
+  var cards = [].slice.call(grid.querySelectorAll('.dt-row'));
   var months = [].slice.call(grid.querySelectorAll('.dt-month'));
   var state = { q: '', topic: '', page: 1 };
   var days = null, topics = [], loading = null, showAllChips = false;
@@ -172,15 +172,9 @@
     if (from + MAX < to) to = Math.max(text.lastIndexOf(' ', from + MAX), m ? m.index + m[0].length : 0);
     return (from ? '… ' : '') + text.slice(from, to) + (to < text.length ? ' …' : '');
   }
-  // Jump straight to the item with a text fragment; browsers without support just open the day.
-  // Words with quotes or dashes are skipped because kramdown turns them into typographic ones.
+  // daily-trends-day.js finds the item by this slug, opens its fold and scrolls to it.
   function itemUrl(day, item) {
-    var best = [], run = [];
-    (item.title || item.text).split(' ').slice(0, 14).concat('"').forEach(function (w) {
-      if (/['"]|--|\.\.\./.test(w)) { if (run.length > best.length) best = run; run = []; } else run.push(w);
-    });
-    if (!best.length) return day.url;
-    return day.url + '#:~:text=' + encodeURIComponent(best.join(' ').replace(/[.,:;]+$/, '')).replace(/-/g, '%2D');
+    return day.url + '#item-' + slugify(item.title || item.text).slice(0, 60);
   }
 
   function renderItem(day, item, re) {
@@ -309,7 +303,7 @@
       total = Math.ceil(cards.length / PAGE);
       clamp(total);
       renderCards();
-      setStatus('Days ' + ((state.page - 1) * PAGE + 1) + '–' + Math.min(cards.length, state.page * PAGE) + ' of ' + cards.length + ', newest first.');
+      setStatus('Earlier days ' + ((state.page - 1) * PAGE + 1) + '–' + Math.min(cards.length, state.page * PAGE) + ' of ' + cards.length + ', newest first.');
     }
     renderPager(total);
   }
@@ -372,15 +366,21 @@
 
   readUrl();
   render();
-  if (/^#topic-/.test(location.hash)) {
-    // Arrived from a day page's hashtag.
-    update({ topic: state.topic });
+  if (state.q || state.topic) {
+    // Arrived from a day page's hashtag or a shared link: start at the results, below the hero.
+    if (location.hash) update({ topic: state.topic });
     tools.scrollIntoView();
   }
   // Chip counts need the index; fetch it once the page has settled.
   function idle() { load().then(function () { if (!chips.children.length) renderChips(); }, function () {}); }
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 
-  var wrap = document.querySelector('.dt-timeline-wrap');
-  if (wrap) wrap.scrollLeft = wrap.scrollWidth; // newest days are on the right
+  var fold = $('dt-timeline'), wrap = document.querySelector('.dt-timeline-wrap');
+  if (fold) fold.addEventListener('toggle', function () { wrap.scrollLeft = wrap.scrollWidth; }); // newest days are on the right
+
+  var upd = $('hub-updated');
+  if (upd) {
+    var now = new Date(), age = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(upd.dateTime)) / 864e5);
+    if (age === 0 || age === 1) upd.textContent = age ? 'yesterday' : 'today';
+  }
 })();

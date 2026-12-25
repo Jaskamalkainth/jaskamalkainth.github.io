@@ -53,9 +53,11 @@
     </nav>
     <p class="post-byline">
       {%- if author %}By <a rel="author" href="{{ author.url }}">{{ author.name }}</a>{% endif %}
-      {%- if page.date %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}
+      {%- if page.date and page.updated_from == nil %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}
+      {%- comment -%} updated_from: a hub page's date is its newest child's publication date {%- endcomment -%}
+      {%- if page.updated_from %}{% assign newest = site.pages | where_exp: "p", "p.path contains page.updated_from" | sort: "date" | last %} · Updated <time id="hub-updated" datetime="{{ newest.date | date: '%F' }}">{{ newest.date | date: "%b %-d, %Y" }}</time>{% endif %}
       {%- assign published_day = page.date | date: "%F" %}{% assign modified_day = page.last_modified_at | date: "%F" %}
-      {%- if page.last_modified_at and modified_day != published_day %} · Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>{% endif %}
+      {%- if page.updated_from == nil and page.last_modified_at and modified_day != published_day %} · Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>{% endif %}
     </p>
     {%- unless page.post_theme %}
     <button class="mode-btn" id="mode-toggle" type="button" title="Light / dark" aria-label="Toggle light or dark mode">
@@ -80,8 +82,12 @@
       <section class="post-faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Frequently asked questions</h2>
         {%- for item in page.faq %}
+        {%- if page.faq_fold %}
+        <details class="faq-fold"><summary><h3>{{ item.q }}</h3></summary>{{ item.a | markdownify }}</details>
+        {%- else %}
         <h3>{{ item.q }}</h3>
         {{ item.a | markdownify }}
+        {%- endif %}
         {%- endfor %}
       </section>
       {%- endif %}
