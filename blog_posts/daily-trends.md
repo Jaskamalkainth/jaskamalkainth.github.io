@@ -7,6 +7,8 @@ keywords: [daily AI news, tech trends today, AI launches, trending GitHub repos,
 image: "/img/daily-trends/2026-11-28.png"
 related: ["/blog_posts/hnsw-explained.html", "/blog_posts/elasticsearchNotes.html"]
 wide: true
+updated_from: "blog_posts/daily-trends/"
+faq_fold: true
 faq:
   - q: "How is the Daily AI & Tech Trends brief made?"
     a: "Each morning an AI agent searches Hacker News, Reddit, X coverage, tech news, GitHub, Hugging Face and arXiv for what launched or trended the previous day. It writes a short TL;DR and detailed sections, with a link on every item, and I review the page before it is published."
@@ -18,11 +20,27 @@ faq:
 
 # Daily AI and Tech Trends
 
-> **In short:** one crisp brief per day on what launched and trended in AI and tech: a TL;DR first, then top stories, model launches, rising GitHub repos, funding rounds and new papers, with a source link on every item. I read it each morning with a search engineer's eye, so retrieval, ranking and agents get extra attention.
+> **In short:** AI and tech, one brief a day. Every item links to its source.
 
 <link rel="stylesheet" href="/blog_posts/experiments/daily-trends/daily-trends.css">
 
 {%- assign days = site.pages | where_exp: "p", "p.path contains 'blog_posts/daily-trends/'" | sort: "trend_date" | reverse %}
+
+{%- assign latest = days | first %}
+{%- assign hl = latest.highlight %}
+<article class="dt-hero">
+  <p class="dt-date"><span class="dt-badge">latest</span> <time datetime="{{ latest.trend_date | date: '%F' }}">{{ latest.trend_date | date: "%A, %b %-d" }}</time></p>
+  {%- if hl.stat %}
+  <p class="dt-hero-stat">{{ hl.stat }}</p>
+  {%- endif %}
+  <h2><a href="{{ latest.url }}">{{ hl.title | default: latest.headline }}</a></h2>
+  <p class="dt-hero-detail">{{ hl.detail }}{% if hl.url %} <a href="{{ hl.url }}">{{ hl.source | default: "Source" }} ↗</a>{% endif %}</p>
+  <p class="dt-hero-also">Also that day</p>
+  <ul>
+    {%- for item in latest.tldr offset: 1 limit: 3 %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
+  </ul>
+  <p class="dt-hero-foot"><a class="dt-hero-cta" href="{{ latest.url }}">Read the full day →</a></p>
+</article>
 
 <script>document.documentElement.classList.add('dt-js');</script>
 <section class="dt-tools" id="dt-tools" aria-label="Search and filter the daily briefs">
@@ -35,29 +53,23 @@ faq:
 <div class="dt-results" id="dt-results" hidden></div>
 
 <div class="dt-index" id="dt-index">
-{%- for d in days %}
-  {%- assign first = forloop.first %}
+{%- for d in days offset: 1 %}
   {%- assign month = d.trend_date | date: "%B %Y" %}
   {%- if month != prev_month %}<h2 class="dt-month">{{ month }}</h2>{% assign prev_month = month %}{% endif %}
-  <article class="dt-card{% if first %} dt-latest{% endif %}">
-    <a class="dt-card-img" href="{{ d.url }}" tabindex="-1" aria-hidden="true"><img src="{{ d.image }}" width="1200" height="630" loading="lazy" alt="Cover for {{ d.trend_date | date: '%B %-d, %Y' }}: {{ d.headline | escape }}" /></a>
-    <div class="dt-card-body">
-      <p class="dt-date">{% if first %}<span class="dt-badge">latest</span> {% endif %}<time datetime="{{ d.trend_date | date: '%F' }}">{{ d.trend_date | date: "%a, %b %-d" }}</time></p>
+  <article class="dt-row">
+    <time datetime="{{ d.trend_date | date: '%F' }}"><b>{{ d.trend_date | date: "%b %-d" }}</b> {{ d.trend_date | date: "%a" }}</time>
+    <div>
       <h3><a href="{{ d.url }}">{{ d.headline }}</a></h3>
-      {%- if d.highlight.title %}<p class="dt-card-hl"><span>★ Highlight</span> {{ d.highlight.title }}</p>{% endif %}
-      <ul>
-        {%- assign n = 3 %}{% if first %}{% assign n = 5 %}{% endif %}
-        {%- for item in d.tldr limit: n %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
-      </ul>
+      <p>{{ d.highlight.detail | default: d.tldr[0] }}</p>
       {%- if d.tags %}<p class="dt-tags">{% for t in d.tags %}<a href="#topic-{{ t | slugify }}">#{{ t | replace: ' ', '-' }}</a>{% endfor %}</p>{% endif %}
-      <a class="dt-more" href="{{ d.url }}">Read the full day →</a>
     </div>
   </article>
 {%- endfor %}
 </div>
 <nav class="dt-pager" id="dt-pager" aria-label="Pages of daily briefs" hidden></nav>
 
-## Topic timeline
+<details class="dt-fold" id="dt-timeline">
+<summary><h2>Topic timeline</h2></summary>
 
 {%- assign days_asc = days | reverse %}
 {%- assign all_tags = "" | split: "" %}
@@ -90,6 +102,7 @@ faq:
 </div>
 <figcaption><strong>Recurring topics show what's actually trending, not just what was loud for a day.</strong> Built automatically from each day's tags.</figcaption>
 </figure>
+</details>
 
 {% include trends_note.html hub=true %}
 

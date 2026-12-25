@@ -3,6 +3,7 @@
   Reads the day's front matter: image, headline, trend_date, tldr (list), pick, tags, highlight.
 {%- endcomment -%}
 {%- assign hl = page.highlight -%}
+{% include trends_nav.html %}
 <figure class="dt-cover">
   <img src="{{ page.image }}" width="1200" height="630" loading="lazy"
        alt="Daily Trends cover for {{ page.trend_date | date: '%B %-d, %Y' }}: {{ page.headline | escape }}{% if hl.title %}. Highlight of the day: {{ hl.title | escape }}. {{ hl.detail | escape }}{% if hl.source %} Source: {{ hl.source | escape }}.{% endif %}{% endif %}{% if page.tags %} Tagged {{ page.tags | join: ', ' }}.{% endif %} AI-generated, every source linked." />
