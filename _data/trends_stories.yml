@@ -11,7 +11,7 @@
 stories:
   - id: chip-export-curbs
     title: "US chip curbs on China"
-    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. It now waits for the president, and Beijing is weighing a response."
+    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president says he will sign it, and Beijing has warned of countermeasures."
     cast: [Nvidia, US Congress, China, US Justice Department]
     beats:
       - { item: "2026-11-28#us-export-controls-tighten-on-nvidia-and-chinese-ai-labs", note: "Under a new BIS rule, Nvidia tells Dell and Supermicro to stop shipping servers to four Southeast Asian countries." }
@@ -29,6 +29,7 @@ stories:
       - { item: "2026-12-20#senate-passes-an-ai-chip-export-control-package", note: "The Senate passes a three-bill package by unanimous consent." }
       - { item: "2026-12-21#the-house-passes-ai-chip-export-controls-331-0", note: "The House passes it 331-0, and it goes to the president." }
       - { item: "2026-12-23#china-weighs-a-rare-earth-ban-over-the-us-chip-bill", note: "Beijing considers wider rare-earth curbs, up to a ban, if the bill is signed." }
+      - { item: "2026-12-26#trump-says-he-ll-sign-the-ai-chip-bill", note: "Trump says he will sign the bill, after announcing an extension of the US-China trade truce." }
 
   - id: ai-assisted-attacks
     title: "AI-assisted cyberattacks"
@@ -42,6 +43,8 @@ stories:
       - { item: "2026-12-15#ai-assisted-attackers-hit-81-us-government-servers-reported-", note: "An agentic pentest tool is used against 81 US government servers." }
       - { item: "2026-12-24#ai-assisted-attacks-surge", note: "Cloudflare says incident-response calls are up 3,000% since December 1." }
       - { item: "2026-12-24#more-incident-data-points-the-same-way", note: "Wiz sees 4.5x more requests, but cautions that this may not mean more attacks overall." }
+      - { item: "2026-12-25#bangladesh-banks-pull-online-services", note: "At least 34 Bangladeshi banks limit online banking; the central bank's first assessment is that the attacks used AI." }
+      - { item: "2026-12-26#papercut-warns-of-ai-generated-attacks", note: "PaperCut warns that its internet-facing print servers are being hit by AI-generated attacks." }
 
   - id: ai-vs-encryption
     title: "AI and the rush to post-quantum encryption"
@@ -92,6 +95,7 @@ stories:
       - { item: "2026-12-14#google-s-consumer-gemini-agent-rolls-out-in-four-countries", note: "Google's consumer Gemini agent launches in four countries." }
       - { item: "2026-12-19#stripe-tests-commissions-for-shopping-agents-dec-18", note: "Stripe is reported to be testing referral fees of up to 50% for agent developers." }
       - { item: "2026-12-22#amazon-opens-shopping-to-the-instinct-agent", note: "Amazon lets the Instinct agent browse, but keeps checkout with Alexa for Shopping." }
+      - { item: "2026-12-25#amazon-opens-up-to-ai-shopping-agents", note: "The FT reports Amazon is also talking with Meta and OpenAI." }
 
 # Names that matter to a story or link but aren't hub topic filters. Same fields as `topics:`.
 nodes:
