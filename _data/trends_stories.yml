@@ -45,6 +45,8 @@ stories:
       - { item: "2026-12-24#more-incident-data-points-the-same-way", note: "Wiz sees 4.5x more requests, but cautions that this may not mean more attacks overall." }
       - { item: "2026-12-25#bangladesh-banks-pull-online-services", note: "At least 34 Bangladeshi banks limit online banking; the central bank's first assessment is that the attacks used AI." }
       - { item: "2026-12-26#papercut-warns-of-ai-generated-attacks", note: "PaperCut warns that its internet-facing print servers are being hit by AI-generated attacks." }
+      - { item: "2026-12-27#ai-assisted-attacks-hit-50-chinese-payment-firms", note: "AI-assisted intrusions hit more than 50 Chinese payment firms around Christmas Eve." }
+      - { item: "2026-12-27#singapore-names-ai-attack-kits", note: "Singapore names three AI attack toolkits behind breaches, including one affecting 1.1 million NHG Health patients." }
 
   - id: ai-vs-encryption
     title: "AI and the rush to post-quantum encryption"
@@ -60,6 +62,7 @@ stories:
       - { item: "2026-12-09#claude-is-barred-from-cryptanalysis-research", note: "Anthropic bars Claude from work on new attacks against deployed encryption." }
       - { item: "2026-12-20#microsoft-pulls-its-post-quantum-deadline-forward-to-end-202", note: "Microsoft moves its target for critical products from 2029 to the end of 2027." }
       - { item: "2026-12-23#a-crypto-war-over-ai-cryptanalysis", note: "Cryptographers object to Anthropic and OpenAI restricting AI help with cryptanalysis." }
+      - { item: "2026-12-27#gemini-gets-cryptanalysis-safeguards", note: "Google adds cryptanalysis safeguards to Gemini Carbon and Neon, following Anthropic and OpenAI." }
 
   - id: claude-limits
     title: "What Claude will no longer help with"
