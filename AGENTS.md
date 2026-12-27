@@ -300,7 +300,17 @@ One page per day of AI/tech news, listed automatically on the hub `blog_posts/da
 4. Draw the cover: `python3 scripts/trends_cover.py blog_posts/daily-trends/<trend_date>.md` (Pillow + PyYAML).
    Look at the PNG before committing.
 5. Check: `ruby scripts/check_posts.rb blog_posts/daily-trends/<trend_date>.md` must report 0 errors.
-6. Commit on a branch `daily-trends/<trend_date>` and open a PR; the owner reviews and merges.
+6. **Continue the storylines** (`/blog_posts/daily-trends-stories.html`, `/blog_posts/daily-trends-graph.html`):
+   - Run `python3 scripts/trends_graph.py --suggest <trend_date>`, and check the day's top stories yourself too.
+     If an item moves a running story in `_data/trends_stories.yml` forward, add one beat: the item id and a
+     plain one-sentence `note` that says only what the item says. Most days add zero to three beats.
+   - Start a new story only when at least three days of items belong to it. Update `summary` when a beat makes it stale.
+   - Add a typed `links:` entry only for a relationship an item states outright (released, funds, sues, ...), never an
+     inferred one. New names go in `nodes:` there, or in `topics:` in `_data/trends_topics.yml` if they should also be a hub filter.
+   - Then run `python3 scripts/trends_graph.py` and commit the rebuilt `_data/trends_graph.json`. **Never edit that file
+     by hand.** Run it even with no new beats: it also picks up the day's items. If it reports an error you can't fix,
+     leave `_data/trends_stories.yml` as it was and still publish the day.
+7. Commit on a branch `daily-trends/<trend_date>` and open a PR; the owner reviews and merges.
    The step 8 visual-first rules are relaxed for these news digests: the cover and TL;DR box are the figures.
 
 ## 3. Don'ts
