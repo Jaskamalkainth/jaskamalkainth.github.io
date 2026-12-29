@@ -11,7 +11,7 @@
 stories:
   - id: chip-export-curbs
     title: "US chip curbs on China"
-    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president says he will sign it, and Beijing has warned of countermeasures."
+    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president let it become law without his signature, and Beijing has warned of countermeasures."
     cast: [Nvidia, US Congress, China, US Justice Department]
     beats:
       - { item: "2026-11-28#us-export-controls-tighten-on-nvidia-and-chinese-ai-labs", note: "Under a new BIS rule, Nvidia tells Dell and Supermicro to stop shipping servers to four Southeast Asian countries." }
@@ -30,6 +30,7 @@ stories:
       - { item: "2026-12-21#the-house-passes-ai-chip-export-controls-331-0", note: "The House passes it 331-0, and it goes to the president." }
       - { item: "2026-12-23#china-weighs-a-rare-earth-ban-over-the-us-chip-bill", note: "Beijing considers wider rare-earth curbs, up to a ban, if the bill is signed." }
       - { item: "2026-12-26#trump-says-he-ll-sign-the-ai-chip-bill", note: "Trump says he will sign the bill, after announcing an extension of the US-China trade truce." }
+      - { item: "2026-12-28#the-chip-export-bill-becomes-law-unsigned", note: "Trump drops his plan to sign and lets the bill become law unsigned on January 1." }
 
   - id: ai-assisted-attacks
     title: "AI-assisted cyberattacks"
