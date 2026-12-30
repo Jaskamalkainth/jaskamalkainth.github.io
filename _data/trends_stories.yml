@@ -31,6 +31,7 @@ stories:
       - { item: "2026-12-23#china-weighs-a-rare-earth-ban-over-the-us-chip-bill", note: "Beijing considers wider rare-earth curbs, up to a ban, if the bill is signed." }
       - { item: "2026-12-26#trump-says-he-ll-sign-the-ai-chip-bill", note: "Trump says he will sign the bill, after announcing an extension of the US-China trade truce." }
       - { item: "2026-12-28#the-chip-export-bill-becomes-law-unsigned", note: "Trump drops his plan to sign and lets the bill become law unsigned on January 1." }
+      - { item: "2026-12-30#beijing-blames-taiwan-over-the-us-chip-bill", note: "China accuses Taiwan of betraying its own interests over the US chip bill." }
 
   - id: ai-assisted-attacks
     title: "AI-assisted cyberattacks"
@@ -49,6 +50,7 @@ stories:
       - { item: "2026-12-27#ai-assisted-attacks-hit-50-chinese-payment-firms", note: "AI-assisted intrusions hit more than 50 Chinese payment firms around Christmas Eve." }
       - { item: "2026-12-27#singapore-names-ai-attack-kits", note: "Singapore names three AI attack toolkits behind breaches, including one affecting 1.1 million NHG Health patients." }
       - { item: "2026-12-29#wyoming-declares-an-emergency-over-ai-assisted-attacks", note: "Wyoming's governor declares a state of emergency after AI-assisted cyberattacks, the latest on Christmas Day." }
+      - { item: "2026-12-30#ai-fuelled-hacks-singapore-and-china", note: "Singapore attacks expose millions of people's data, and China proposes seven payment-security measures after AI-assisted attacks." }
 
   - id: ai-vs-encryption
     title: "AI and the rush to post-quantum encryption"
