@@ -306,7 +306,8 @@ One page per day of AI/tech news, listed automatically on the hub `blog_posts/da
      plain one-sentence `note` that says only what the item says. Most days add zero to three beats.
    - Start a new story only when at least three days of items belong to it. Update `summary` when a beat makes it stale.
    - Add a typed `links:` entry only for a relationship an item states outright (released, funds, sues, ...), never an
-     inferred one. New names go in `nodes:` there, or in `topics:` in `_data/trends_topics.yml` if they should also be a hub filter.
+     inferred one. `--suggest` also prints `link?` lines: items whose wording often states a relationship. Most aren't one;
+     read the item before adding it. New names go in `nodes:` there, or in `topics:` in `_data/trends_topics.yml` if they should also be a hub filter.
    - Then run `python3 scripts/trends_graph.py` and commit the rebuilt `_data/trends_graph.json`. **Never edit that file
      by hand.** Run it even with no new beats: it also picks up the day's items. If it reports an error you can't fix,
      leave `_data/trends_stories.yml` as it was and still publish the day.

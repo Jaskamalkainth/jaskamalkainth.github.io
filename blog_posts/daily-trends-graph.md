@@ -2,7 +2,7 @@
 title: "AI News Knowledge Graph: Who Connects to Whom"
 description: "An interactive map of the companies, models, regulators and stories in my daily AI briefs. Pick a name, move through time, and open the source behind any link."
 date: 2026-12-25
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-27
 keywords: [AI knowledge graph, AI news map, AI companies connections, OpenAI Anthropic Nvidia relationships, temporal knowledge graph]
 image: "/img/daily-trends/2026-12-24.png"
 related: ["/blog_posts/daily-trends.html", "/blog_posts/daily-trends-stories.html"]
@@ -23,15 +23,26 @@ wide: true
 
 <div class="kg" id="kg" hidden>
   <div class="kg-bar">
-    <label>Show <select id="kg-focus"></select></label>
-    <label class="kg-time">Up to <output id="kg-date"></output><input type="range" id="kg-range" min="0" step="1" aria-label="Show news up to this day"></label>
-    <button type="button" class="dt-page" id="kg-play">▶ Replay</button>
-    <label class="kg-check"><input type="checkbox" id="kg-co" checked> Mentioned together</label>
+    <div class="kg-find">
+      <label for="kg-q">Find a name or story</label>
+      <input type="text" id="kg-q" role="combobox" aria-expanded="false" aria-controls="kg-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Try Nvidia, Claude or chips">
+      <div class="kg-list" id="kg-list" role="listbox" aria-label="Names and storylines" hidden></div>
+    </div>
+    <div class="kg-time">
+      <label for="kg-range">News up to <output id="kg-date"></output></label>
+      <div><input type="range" id="kg-range" min="0" step="1"><button type="button" class="dt-page" id="kg-play">▶ Replay</button></div>
+    </div>
   </div>
+  <p class="kg-day" id="kg-day"></p>
   <div class="kg-main">
-    <div class="kg-stage"><div id="kg-canvas"></div><p class="kg-legend" id="kg-legend"></p></div>
-    <section class="kg-panel" id="kg-panel" aria-live="polite"></section>
+    <div class="kg-stage">
+      <label class="kg-check"><input type="checkbox" id="kg-co" checked> Show “mentioned together” lines</label>
+      <div id="kg-canvas"></div>
+      <div class="kg-legend" id="kg-legend"></div>
+    </div>
+    <section class="kg-panel" id="kg-panel" aria-label="Details"></section>
   </div>
+  <p class="kg-hint">Select a name to move the map there, or a line to see the news behind it.</p>
 </div>
 
 <details class="dt-fold"{% comment %} the map's text version, for agents and no-JS readers {% endcomment %}>

@@ -64,7 +64,7 @@ stories:
   - id: claude-limits
     title: "What Claude will no longer help with"
     summary: "Anthropic has been narrowing the research its models assist with, from cryptanalysis to model pretraining, and complaints about refusals have grown with each step."
-    cast: [Anthropic]
+    cast: [Anthropic, Claude Opus 5.6]
     beats:
       - { item: "2026-11-28#anthropic-under-scrutiny-on-two-fronts", note: "Anthropic denies that Claude sabotages ML code, but admits hidden safeguards ran for two days." }
       - { item: "2026-12-09#claude-is-barred-from-cryptanalysis-research", note: "Cryptanalysis is barred, including for vetted researchers." }
@@ -116,6 +116,20 @@ nodes:
   - { tag: MAG, kind: model, terms: [MAG] }
   - { tag: SenseNova-Decision-4B, kind: model, terms: [SenseNova-Decision-4B] }
   - { tag: Matilda Quokka 1, kind: model, terms: [Matilda Quokka] }
+  - { tag: DR Tulu 2, kind: model, terms: [DR Tulu 2] }
+  - { tag: MedGemma 2, kind: model, terms: [MedGemma 2] }
+  - { tag: GPT-Live-1.2, kind: model, terms: [GPT-Live-1.2] }
+  - { tag: SpaceX, kind: company, terms: [SpaceX, xAI, Grok] }
+  - { tag: New York Times, kind: company, terms: [The New York Times sues] } # not every story it reported
+  - { tag: UK CMA, kind: government, terms: [CMA] }
+  - { tag: AMD, kind: company, terms: [AMD] }
+  - { tag: Robotec.ai, kind: company, terms: [Robotec.ai] }
+  - { tag: Black Forest Labs, kind: company, terms: [Black Forest Labs, FLUX] }
+  - { tag: mimic robotics, kind: company, terms: [mimic robotics] }
+  - { tag: Hiverge, kind: company, terms: [Hiverge] }
+  - { tag: Ode, kind: company, terms: [Ode] }
+  - { tag: Lila Sciences, kind: company, terms: [Lila Sciences] }
+  - { tag: Resonance, kind: company, terms: [Resonance] }
 
 # Typed links: `from` rel `to`, proved by one item. Only what the item states as done: a bill that hasn't been
 # signed doesn't "restrict" anyone, and a joint statement isn't a partnership.
@@ -132,6 +146,7 @@ links:
   - { from: Four-state coalition, rel: sues, to: Anthropic, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
   - { from: Four-state coalition, rel: sues, to: Google, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
   - { from: Four-state coalition, rel: sues, to: Meta, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
+  - { from: Four-state coalition, rel: sues, to: SpaceX, item: "2026-12-16#four-states-sue-to-halt-new-high-risk-ai-models" }
   - { from: FTC, rel: regulates, to: Google, item: "2026-12-16#google-settles-with-the-ftc-for-1-billion" }
   - { from: OpenAI, rel: sues, to: Apple, item: "2026-11-28#openai-countersues-apple" }
   - { from: Amazon, rel: partners_with, to: Instinct, item: "2026-12-22#amazon-opens-shopping-to-the-instinct-agent" }
@@ -142,3 +157,16 @@ links:
   - { from: MAG, rel: built_on, to: Qwen, item: "2026-12-24#mag" }
   - { from: SenseNova-Decision-4B, rel: built_on, to: Qwen, item: "2026-12-24#sensenova-decision-4b" }
   - { from: Matilda Quokka 1, rel: built_on, to: Qwen, item: "2026-12-20#maincode-releases-matilda-quokka-1-dec-18" }
+  - { from: DR Tulu 2, rel: built_on, to: Qwen, item: "2026-12-02#ai2-dr-tulu-2" }
+  - { from: Google, rel: released, to: MedGemma 2, item: "2026-12-04#google-medgemma-2" }
+  - { from: OpenAI, rel: released, to: GPT-Live-1.2, item: "2026-12-18#openai-launches-gpt-live-1-2-with-two-way-video" }
+  - { from: SpaceX, rel: supplies, to: Google, item: "2026-11-29#musk-says-google-wants-to-rent-more-compute-from-spacex" }
+  - { from: Nvidia, rel: partners_with, to: SpaceX, item: "2026-12-02#nvidia-and-spacex-put-vera-rubin-in-orbit" }
+  - { from: New York Times, rel: sues, to: SpaceX, item: "2026-12-08#the-new-york-times-sues-spacex-s-ai-unit" }
+  - { from: UK CMA, rel: regulates, to: Meta, item: "2026-12-15#the-uk-makes-meta-keep-whatsapp-open-to-rival-agents-dec-14" }
+  - { from: AMD, rel: acquires, to: Robotec.ai, item: "2026-12-07#amd-buys-robotec-ai" }
+  - { from: Black Forest Labs, rel: acquires, to: mimic robotics, item: "2026-12-11#black-forest-labs-buys-mimic-robotics" }
+  - { from: Nvidia, rel: funds, to: Hiverge, item: "2026-12-03#hiverge" }
+  - { from: Anthropic, rel: funds, to: Ode, item: "2026-12-04#ode" }
+  - { from: Amazon, rel: funds, to: Lila Sciences, item: "2026-12-04#lila-sciences" }
+  - { from: Anthropic, rel: funds, to: Resonance, item: "2026-12-25#resonance" }

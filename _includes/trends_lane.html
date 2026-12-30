@@ -1,0 +1,11 @@
+{%- comment -%}
+  Daily Trends: a story's days as a small track, one cell per day over the last 30 days, a dot where the story moved.
+  Decorative: the text next to it gives the count and dates. Pass s = a story from _data/trends_graph.json.
+{%- endcomment -%}
+{%- assign tl_days = site.data.trends_graph.days -%}
+{%- assign tl_from = tl_days.size | minus: 30 -%}{%- if tl_from < 0 -%}{%- assign tl_from = 0 -%}{%- endif -%}
+<span class="dt-lane" aria-hidden="true">
+{%- for d in tl_days offset: tl_from -%}
+<i{% if include.s.days contains d.date %} class="on{% if d.date == include.s.first %} first{% elsif d.date == include.s.last %} last{% endif %}"{% elsif d.date > include.s.first and d.date < include.s.last %} class="in"{% endif %}></i>
+{%- endfor -%}
+</span>
