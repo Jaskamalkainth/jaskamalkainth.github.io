@@ -11,7 +11,7 @@
 stories:
   - id: chip-export-curbs
     title: "US chip curbs on China"
-    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president says he will sign it, and Beijing has warned of countermeasures."
+    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president let it become law without his signature, and Beijing has warned of countermeasures."
     cast: [Nvidia, US Congress, China, US Justice Department]
     beats:
       - { item: "2026-11-28#us-export-controls-tighten-on-nvidia-and-chinese-ai-labs", note: "Under a new BIS rule, Nvidia tells Dell and Supermicro to stop shipping servers to four Southeast Asian countries." }
@@ -30,6 +30,7 @@ stories:
       - { item: "2026-12-21#the-house-passes-ai-chip-export-controls-331-0", note: "The House passes it 331-0, and it goes to the president." }
       - { item: "2026-12-23#china-weighs-a-rare-earth-ban-over-the-us-chip-bill", note: "Beijing considers wider rare-earth curbs, up to a ban, if the bill is signed." }
       - { item: "2026-12-26#trump-says-he-ll-sign-the-ai-chip-bill", note: "Trump says he will sign the bill, after announcing an extension of the US-China trade truce." }
+      - { item: "2026-12-28#the-chip-export-bill-becomes-law-unsigned", note: "Trump drops his plan to sign and lets the bill become law unsigned on January 1." }
 
   - id: ai-assisted-attacks
     title: "AI-assisted cyberattacks"
@@ -45,6 +46,9 @@ stories:
       - { item: "2026-12-24#more-incident-data-points-the-same-way", note: "Wiz sees 4.5x more requests, but cautions that this may not mean more attacks overall." }
       - { item: "2026-12-25#bangladesh-banks-pull-online-services", note: "At least 34 Bangladeshi banks limit online banking; the central bank's first assessment is that the attacks used AI." }
       - { item: "2026-12-26#papercut-warns-of-ai-generated-attacks", note: "PaperCut warns that its internet-facing print servers are being hit by AI-generated attacks." }
+      - { item: "2026-12-27#ai-assisted-attacks-hit-50-chinese-payment-firms", note: "AI-assisted intrusions hit more than 50 Chinese payment firms around Christmas Eve." }
+      - { item: "2026-12-27#singapore-names-ai-attack-kits", note: "Singapore names three AI attack toolkits behind breaches, including one affecting 1.1 million NHG Health patients." }
+      - { item: "2026-12-29#wyoming-declares-an-emergency-over-ai-assisted-attacks", note: "Wyoming's governor declares a state of emergency after AI-assisted cyberattacks, the latest on Christmas Day." }
 
   - id: ai-vs-encryption
     title: "AI and the rush to post-quantum encryption"
@@ -60,6 +64,7 @@ stories:
       - { item: "2026-12-09#claude-is-barred-from-cryptanalysis-research", note: "Anthropic bars Claude from work on new attacks against deployed encryption." }
       - { item: "2026-12-20#microsoft-pulls-its-post-quantum-deadline-forward-to-end-202", note: "Microsoft moves its target for critical products from 2029 to the end of 2027." }
       - { item: "2026-12-23#a-crypto-war-over-ai-cryptanalysis", note: "Cryptographers object to Anthropic and OpenAI restricting AI help with cryptanalysis." }
+      - { item: "2026-12-27#gemini-gets-cryptanalysis-safeguards", note: "Google adds cryptanalysis safeguards to Gemini Carbon and Neon, following Anthropic and OpenAI." }
 
   - id: claude-limits
     title: "What Claude will no longer help with"
