@@ -4,7 +4,8 @@
     python3 scripts/trends_graph.py            # rebuild the file
     python3 scripts/trends_graph.py --check    # validate; fail if the file is missing or out of date
     python3 scripts/trends_graph.py --items chip export   # list item ids whose text has all these words
-    python3 scripts/trends_graph.py --suggest 2026-12-24  # that day's items that may continue a story
+    python3 scripts/trends_graph.py --suggest 2026-12-24  # that day's items that may continue a story,
+                                                           # and those that may state a relationship
 
 Inputs (edit these, never the output):
   blog_posts/daily-trends/<date>.md   every item, its text and its source links
@@ -34,6 +35,11 @@ RELATIONS = {
 KINDS = {"company", "model", "evaluator", "government", "topic"}
 ACTIVE_DAYS = 7  # a story with no beat for longer than this is "quiet"
 SKIP_SECTIONS = ("Worth a closer look",)  # repeats items from the sections above
+# Wording that often states a relationship: --suggest shows these items, a person or agent decides.
+RELATION_WORDS = re.compile(
+    r"\b(?:acquir\w+|buys|bought|invest(?:s|ed|ment)|backed|participating|su(?:es|ed)|lawsuit|partner(?:s|ed|ing|ship)"
+    r"|built (?:on|with)|based on|fine-tuned|supplies|pays|bans|banned|blocks|restricts|investigat\w+|interim order"
+    r"|fined|settles|criticis\w+|criticiz\w+|audit\w*|evaluat\w+)\b", re.I)
 MIN_TOGETHER = 3  # a "mentioned together" link needs this many items
 
 MD_LINK = re.compile(r"\[([^\]]*)\]\((https?://[^)\s]+)\)")
@@ -120,12 +126,18 @@ def build():
         if t.get("kind") not in KINDS:
             errors.append(f"'{t['tag']}': kind must be one of {', '.join(sorted(KINDS))}")
         nodes[nid] = {"id": nid, "name": t["tag"], "kind": t.get("kind")}
+        # Other words that lead to this name, so the map's search finds Anthropic from "claude".
+        aka = list({w.lower(): w for w in reversed(t["terms"]) if w.lower() != t["tag"].lower()}.values())[::-1]
+        if aka:
+            nodes[nid]["aka"] = aka
         matchers[nid] = matcher(t["terms"])
 
     pairs = {}
     for item in items.values():
         text = item["title"] + " " + item["text"]
         item["nodes"] = [n for n, rx in matchers.items() if rx.search(text)]
+        # Named in the title: the item is about it, not just mentioning it.
+        item["about"] = [n for n in item["nodes"] if matchers[n].search(item["title"])]
         for a, b in itertools.combinations(sorted(item["nodes"]), 2):
             pairs.setdefault((a, b), []).append(item["id"])
 
@@ -184,7 +196,7 @@ def build():
         "nodes": [n for n in nodes.values() if n["id"] in used],
         "links": links + together,
         "stories": stories,
-        "items": [{k: i[k] for k in ("id", "title", "text", "sources", "nodes")}
+        "items": [{k: i[k] for k in ("id", "title", "text", "sources", "nodes", "about")}
                   for i in items.values() if i["nodes"] or i["id"] in linked],
     }
     return graph, items, errors
@@ -214,6 +226,11 @@ def main(argv):
             for i in items.values():
                 if i["date"] == argv[1] and i["id"] not in told and len(set(i["nodes"]) & set(s["cast"])) >= 2:
                     print(f"{s['id']}?  {i['id']}\n    {i['title']}. {i['text'][:230]}")
+        linked = {i for l in graph["links"] if l["rel"] != "mentioned_with" for i in l["items"]}
+        for i in items.values():
+            words = RELATION_WORDS.search(i["title"] + ". " + i["text"])
+            if i["date"] == argv[1] and i["nodes"] and i["id"] not in linked and words:
+                print(f"link? ({words.group(0)})  {i['id']}\n    {i['title']}. {i['text'][:230]}")
         return 0
     for e in errors:
         print("ERROR", e)

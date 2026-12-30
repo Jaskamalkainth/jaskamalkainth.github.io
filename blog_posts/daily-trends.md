@@ -46,12 +46,17 @@ faq:
 {%- if stories.size > 0 %}
 <section class="dt-running" aria-labelledby="running-stories">
   <h2 id="running-stories">Running stories</h2>
-  <div class="dt-storynav">
+  <div class="dt-cards">
   {%- for s in stories limit: 4 %}{% assign b = s.beats | last %}
-    <a href="/blog_posts/daily-trends-stories.html#{{ s.id }}">{{ s.title }}<span>{{ b.date | date: "%b %-d" }}: {{ b.note }}</span></a>
+    <a class="dt-card" href="/blog_posts/daily-trends-stories.html#{{ s.id }}">
+      <span class="dt-card-when"><b>{{ b.date | date: "%b %-d" }}</b> update {{ s.beats.size }}</span>
+      <span class="dt-card-title">{{ s.title }}</span>
+      <span class="dt-card-note">{{ b.note }}</span>
+      {% include trends_lane.html s=s %}
+    </a>
   {%- endfor %}
   </div>
-  <p class="dt-viewlinks"><a href="/blog_posts/daily-trends-stories.html">All storylines →</a> <a href="/blog_posts/daily-trends-graph.html">Knowledge graph →</a></p>
+  <p class="dt-viewlinks"><a href="/blog_posts/daily-trends-stories.html">All {{ site.data.trends_graph.stories.size }} storylines →</a> <a href="/blog_posts/daily-trends-graph.html">Knowledge graph →</a></p>
 </section>
 {%- endif %}
 
