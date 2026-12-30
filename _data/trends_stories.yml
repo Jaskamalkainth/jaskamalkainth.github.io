@@ -48,6 +48,7 @@ stories:
       - { item: "2026-12-26#papercut-warns-of-ai-generated-attacks", note: "PaperCut warns that its internet-facing print servers are being hit by AI-generated attacks." }
       - { item: "2026-12-27#ai-assisted-attacks-hit-50-chinese-payment-firms", note: "AI-assisted intrusions hit more than 50 Chinese payment firms around Christmas Eve." }
       - { item: "2026-12-27#singapore-names-ai-attack-kits", note: "Singapore names three AI attack toolkits behind breaches, including one affecting 1.1 million NHG Health patients." }
+      - { item: "2026-12-29#wyoming-declares-an-emergency-over-ai-assisted-attacks", note: "Wyoming's governor declares a state of emergency after AI-assisted cyberattacks, the latest on Christmas Day." }
 
   - id: ai-vs-encryption
     title: "AI and the rush to post-quantum encryption"
