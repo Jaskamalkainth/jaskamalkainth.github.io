@@ -11,7 +11,7 @@
 stories:
   - id: chip-export-curbs
     title: "US chip curbs on China"
-    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president let it become law without his signature, and Beijing has warned of countermeasures."
+    summary: "A smuggling scandal around Nvidia turned into a bill that passed Congress in three weeks. The president let it become law without his signature on January 1, and Beijing has warned of countermeasures."
     cast: [Nvidia, US Congress, China, US Justice Department]
     beats:
       - { item: "2026-11-28#us-export-controls-tighten-on-nvidia-and-chinese-ai-labs", note: "Under a new BIS rule, Nvidia tells Dell and Supermicro to stop shipping servers to four Southeast Asian countries." }
@@ -32,6 +32,7 @@ stories:
       - { item: "2026-12-26#trump-says-he-ll-sign-the-ai-chip-bill", note: "Trump says he will sign the bill, after announcing an extension of the US-China trade truce." }
       - { item: "2026-12-28#the-chip-export-bill-becomes-law-unsigned", note: "Trump drops his plan to sign and lets the bill become law unsigned on January 1." }
       - { item: "2026-12-30#beijing-blames-taiwan-over-the-us-chip-bill", note: "China accuses Taiwan of betraying its own interests over the US chip bill." }
+      - { item: "2026-12-31#the-chip-export-law-takes-effect", note: "The law takes effect on January 1, with fines of up to $1.2M per violation and a 10-year statute of limitations." }
 
   - id: ai-assisted-attacks
     title: "AI-assisted cyberattacks"
@@ -67,6 +68,7 @@ stories:
       - { item: "2026-12-20#microsoft-pulls-its-post-quantum-deadline-forward-to-end-202", note: "Microsoft moves its target for critical products from 2029 to the end of 2027." }
       - { item: "2026-12-23#a-crypto-war-over-ai-cryptanalysis", note: "Cryptographers object to Anthropic and OpenAI restricting AI help with cryptanalysis." }
       - { item: "2026-12-27#gemini-gets-cryptanalysis-safeguards", note: "Google adds cryptanalysis safeguards to Gemini Carbon and Neon, following Anthropic and OpenAI." }
+      - { item: "2026-12-31#us-officials-name-the-cryptography-most-at-risk", note: "US officials say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate mitigation, with P-256 and Ed25519 to be phased out later." }
 
   - id: claude-limits
     title: "What Claude will no longer help with"
