@@ -52,6 +52,7 @@ stories:
       - { item: "2026-12-27#singapore-names-ai-attack-kits", note: "Singapore names three AI attack toolkits behind breaches, including one affecting 1.1 million NHG Health patients." }
       - { item: "2026-12-29#wyoming-declares-an-emergency-over-ai-assisted-attacks", note: "Wyoming's governor declares a state of emergency after AI-assisted cyberattacks, the latest on Christmas Day." }
       - { item: "2026-12-30#ai-fuelled-hacks-singapore-and-china", note: "Singapore attacks expose millions of people's data, and China proposes seven payment-security measures after AI-assisted attacks." }
+      - { item: "2027-01-01#european-banks-curb-online-services", note: "At least 18 European banks curb online services; Italy's CSE pauses service for 223 banks after an attack its CEO says came via AI." }
 
   - id: ai-vs-encryption
     title: "AI and the rush to post-quantum encryption"
