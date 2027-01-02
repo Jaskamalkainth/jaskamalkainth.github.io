@@ -4,12 +4,23 @@
 #    and an "updated" line appears when its `last_modified_at` is later. The `date:` here is only a fallback.
 #  - Demos and external links: use `date: "YYYY-MM-DD"` (or "YYYY-MM" if the day is unknown).
 #  - Same-day ties: the entry higher in this file shows first, so add new entries at the top.
-#  - `anim:` picks the row's live thumbnail, a small canvas loop in js/thumbs.js (chess, pnp, asm, room3d, weights,
+#  - `anim:` picks the row's live thumbnail, a small canvas loop in js/thumbs.js (chess, dh, pnp, asm, room3d, weights,
 #    chip, hnsw, montecarlo, watermark, bloom, fft, triplets, cpp, segtree, dsu, strings, graph, elastic,
 #    agents, epicycles, pixelate, dots). Omit it to get the default for the entry's `kind`. For a new
 #    post, prefer adding a new animation to js/thumbs.js that shows the post's core idea.
 work:
   # —— Technical ——
+  - title: "Diffie-Hellman, Explained Simply"
+    kind: "algorithms"
+    anim: "dh"
+    date: "2027-01-02"
+    desc: "How two strangers share a secret in public: mix the paint, play Eve, then make real keys."
+    meta: "Jan 2027"
+    links:
+      - label: "Article"
+        url: "/blog_posts/diffie-hellman-key-exchange-explained.html"
+    href: "/blog_posts/diffie-hellman-key-exchange-explained.html"
+
   - title: "Daily AI & Tech Trends"
     kind: "notes"
     anim: "trends"

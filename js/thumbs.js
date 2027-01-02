@@ -94,6 +94,32 @@
       }
     },
 
+    /* Diffie-Hellman with p = 23, g = 5: secrets 6 and 15 stay home, 5^6 = 8 and 5^15 = 19 cross in
+       the open, and both sides compute the same key, 2. */
+    dh: {
+      still: 5,
+      init: function (s) {
+        function pw(b, e) { var r = 1; while (e--) r = r * b % 23; return r; }
+        s.a = 6; s.b = 15; s.A = pw(5, s.a); s.B = pw(5, s.b); s.ka = pw(s.B, s.a); s.kb = pw(s.A, s.b);
+      },
+      draw: function (c, t, s) {
+        var u = t % 6, go = ease((u - 1) / 1.6), done = u > 3, lx = 24, rx = 104, pop = ease((u - 3) / .4);
+        text(c, 'Alice', lx, 9, C.muted, 9, 'center'); text(c, 'Bob', rx, 9, C.muted, 9, 'center');
+        line(c, lx + 18, 30, rx - 18, 30, C.border, 1); line(c, lx + 18, 42, rx - 18, 42, C.border, 1);
+        [[lx, s.a, s.ka], [rx, s.b, s.kb]].forEach(function (p) {
+          box(c, p[0] - 16, 20, 32, 32, done ? C.acc : C.muted, false);
+          text(c, String(done ? p[2] : p[1]), p[0], 37, done ? C.acc : C.text, done ? 14 + 5 * pop : 14, 'center');
+          text(c, done ? 'key' : 'secret', p[0], 62, done ? C.acc : C.muted, 8, 'center');
+        });
+        if (u > .8 && !done) {
+          text(c, String(s.A), lerp(lx + 24, rx - 24, go), 30, C.hot, 11, 'center');
+          text(c, String(s.B), lerp(rx - 24, lx + 24, go), 43, C.hot, 11, 'center');
+        }
+        if (done) text(c, '=', 64, 37, C.acc, 18, 'center', pop);
+        text(c, 'mod 23', 64, 74, C.muted, 8, 'center', .8);
+      }
+    },
+
     /* P vs NP: brute force really searches 3-colorings of a 6-node map (counter climbs), then the
        checker walks each of the 9 roads once and a check mark appears. */
     pnp: {
